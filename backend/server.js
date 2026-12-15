@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const connectDB = require('./config/db');
@@ -13,12 +14,12 @@ const startServer = async () => {
             console.log('=================================');
             console.log('OCEAN EXPRESS NHA TRANG');
             console.log('SERVER ONLINE');
-            console.log(`Website: http://localhost:${PORT}`);
-            console.log(`API: http://localhost:${PORT}/api/health`);
+            console.log('Port:', PORT);
             console.log('=================================');
         });
+
     } catch (error) {
-        console.error('Khởi động thất bại:', error.message);
+        console.error('Khoi dong that bai:', error.message);
         process.exit(1);
     }
 };
