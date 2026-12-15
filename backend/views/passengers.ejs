@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý hành khách | Ocean Express</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #082f49;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff22;
+            padding: 12px 18px;
+            border-radius: 9px;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 28px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg, #075985, #0284c7, #38bdf8
+            );
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #e0f2fe;
+            margin: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+        }
+
+        .stat p {
+            color: #64748b;
+        }
+
+        .stat h2 {
+            color: #075985;
+            font-size: 32px;
+            margin: 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .passenger {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #e0f2fe;
+            overflow-wrap: anywhere;
+        }
+
+        .avatar {
+            background: #e0f2fe;
+            color: #075985;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .passenger h2 {
+            color: #075985;
+            font-size: 21px;
+        }
+
+        .info {
+            color: #475569;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .inactive {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        footer {
+            padding: 30px;
+            color: #64748b;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1000px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            main {
+                padding: 15px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat {
+                padding: 12px;
+            }
+
+            .stats {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h2>🚌 OCEAN EXPRESS</h2>
+
+    <span>👤 <%= admin.fullname %></span>
+
+    <a href="/dashboard">← Tổng quan</a>
+
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <h1>👥 Quản lý hành khách</h1>
+
+        <p>
+            Danh sách khách hàng sử dụng
+            dịch vụ Ocean Express Nha Trang.
+        </p>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <p>Tổng hành khách</p>
+            <h2><%= passengers.length %></h2>
+        </div>
+
+        <div class="stat">
+            <p>Hoạt động</p>
+            <h2>
+                <%= passengers.filter(p => p.active).length %>
+            </h2>
+        </div>
+
+        <div class="stat">
+            <p>Ngừng hoạt động</p>
+            <h2>
+                <%= passengers.filter(p => !p.active).length %>
+            </h2>
+        </div>
+
+    </section>
+
+    <input
+        id="search"
+        placeholder="Tìm tên, email, số điện thoại..."
+        oninput="searchPassengers()"
+    >
+
+    <section class="grid">
+
+        <% passengers.forEach(p => { %>
+
+            <article class="passenger">
+
+                <div class="avatar">👤</div>
+
+                <h2><%= p.fullname %></h2>
+
+                <div class="info">
+
+                    Email: <%= p.email %>
+
+                    <br>
+
+                    Điện thoại:
+                    <%= p.phone || 'Chưa cập nhật' %>
+
+                    <br>
+
+                    Ngày đăng ký:
+                    <%= new Date(p.createdAt).toLocaleDateString(
+                        'vi-VN',
+                        { timeZone: 'Asia/Ho_Chi_Minh' }
+                    ) %>
+
+                </div>
+
+                <p>
+                    <span class="status <%= p.active ? 'active' : 'inactive' %>">
+
+                        <%= p.active
+                            ? '● Hoạt động'
+                            : '● Ngừng hoạt động' %>
+
+                    </span>
+                </p>
+
+            </article>
+
+        <% }); %>
+
+    </section>
+
+    <p id="empty" hidden>
+        Không tìm thấy hành khách.
+    </p>
+
+</main>
+
+<footer>
+    © 2026 OCEAN EXPRESS NHA TRANG |
+    Developed by Đỗ Trung Ngọc Bảo
+</footer>
+
+<script>
+
+    function searchPassengers() {
+
+        const keyword =
+            document.getElementById('search')
+                .value.trim().toLowerCase();
+
+        let count = 0;
+
+        document.querySelectorAll('.passenger')
+            .forEach(card => {
+
+                const matched =
+                    card.textContent
+                        .toLowerCase()
+                        .includes(keyword);
+
+                card.style.display =
+                    matched ? '' : 'none';
+
+                if (matched) count++;
+            });
+
+        document.getElementById('empty').hidden =
+            count !== 0;
+    }
+
+    searchPassengers();
+
+</script>
+
+</body>
+</html>

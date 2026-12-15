@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý vé | Ocean Express</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #082f49;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff22;
+            padding: 12px 18px;
+            border-radius: 9px;
+        }
+
+        main {
+            max-width: 1500px;
+            margin: auto;
+            padding: 28px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg, #075985, #0284c7, #38bdf8
+            );
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #e0f2fe;
+            margin: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid #e0f2fe;
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .stat p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .stat h2 {
+            color: #075985;
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .revenue {
+            background: linear-gradient(
+                135deg, #0369a1, #0e7490
+            );
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .revenue h2 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            background: white;
+            font-size: 14px;
+        }
+
+        #search {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        #filter {
+            width: 200px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: #0284c7;
+            color: white;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .ticket {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #e0f2fe;
+            box-shadow: 0 5px 20px #07598510;
+        }
+
+        .ticket-header {
+            background: #082f49;
+            color: white;
+            padding: 20px;
+        }
+
+        .ticket-header small {
+            color: #7dd3fc;
+            letter-spacing: 2px;
+        }
+
+        .ticket-header h3 {
+            margin: 12px 0 0;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .ticket-body {
+            padding: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .ticket-body h2 {
+            color: #075985;
+            font-size: 21px;
+        }
+
+        .info {
+            color: #475569;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .line {
+            border-top: 2px dashed #cbd5e1;
+            margin: 20px 0;
+        }
+
+        .amount {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .amount small {
+            color: #64748b;
+        }
+
+        .amount h3 {
+            color: #075985;
+            margin: 10px 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .confirmed {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .boarded, .completed {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .cancelled {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        dialog {
+            border: none;
+            border-radius: 20px;
+            width: 550px;
+            max-width: 94%;
+            padding: 28px;
+            box-shadow: 0 20px 60px #082f4955;
+        }
+
+        dialog::backdrop {
+            background: #082f4988;
+        }
+
+        dialog h2 {
+            color: #075985;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 18px 0 8px;
+        }
+
+        #message {
+            display: none;
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            padding: 40px;
+            background: white;
+            color: #64748b;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1100px) {
+            .booking-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            main {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #filter {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🚌 OCEAN EXPRESS</h2>
+
+    <span>👤 <%= admin.fullname %></span>
+
+    <a href="/dashboard">← Tổng quan</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>🎫 Quản lý đặt vé</h1>
+        <p>
+            Theo dõi đơn đặt vé, hành khách
+            và trạng thái đón khách.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div>🎫</div>
+            <p>Tổng số vé</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat">
+            <div>📋</div>
+            <p>Đã đặt vé</p>
+            <h2 id="confirmed">0</h2>
+        </div>
+
+        <div class="stat">
+            <div>🚌</div>
+            <p>Đã lên xe</p>
+            <h2 id="boarded">0</h2>
+        </div>
+
+        <div class="stat">
+            <div>❌</div>
+            <p>Đã hủy</p>
+            <h2 id="cancelled">0</h2>
+        </div>
+
+    </section>
+
+    <section class="revenue">
+
+        <div>TỔNG GIÁ TRỊ VÉ CÒN HIỆU LỰC</div>
+
+        <h2 id="revenue">0 đ</h2>
+
+        <small>Không bao gồm vé đã hủy</small>
+
+    </section>
+
+    <div id="message"></div>
+
+    <div class="toolbar">
+
+        <input
+            id="search"
+            placeholder="Tìm mã vé, tên hành khách..."
+            oninput="renderBookings()"
+        >
+
+        <select id="filter" onchange="renderBookings()">
+            <option value="">Tất cả trạng thái</option>
+            <option value="confirmed">Đã đặt vé</option>
+            <option value="boarded">Đã lên xe</option>
+            <option value="completed">Hoàn thành</option>
+            <option value="cancelled">Đã hủy</option>
+        </select>
+
+        <button class="primary" onclick="loadBookings()">
+            ↻ Làm mới
+        </button>
+
+    </div>
+
+    <section class="booking-grid" id="bookingGrid">
+        <div class="empty">Đang tải dữ liệu...</div>
+    </section>
+
+</main>
+
+<!-- FORM ĐỔI ĐIỂM ĐÓN -->
+<dialog id="bookingDialog">
+
+    <h2>Thay đổi điểm đón</h2>
+
+    <form id="bookingForm">
+
+        <input type="hidden" id="bookingId">
+
+        <label>Điểm đón mới</label>
+
+        <select id="pickupStop" required></select>
+
+        <label>Ghi chú</label>
+
+        <input
+            id="note"
+            placeholder="Nhập ghi chú..."
+        >
+
+        <div class="actions">
+
+            <button
+                type="button"
+                class="secondary"
+                onclick="document.getElementById('bookingDialog').close()"
+            >
+                Hủy
+            </button>
+
+            <button
+                type="submit"
+                class="primary"
+                id="saveButton"
+            >
+                Lưu thay đổi
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<footer>
+    © 2026 OCEAN EXPRESS NHA TRANG |
+    Developed by Đỗ Trung Ngọc Bảo
+</footer>
+
+<script>
+
+    const API = '/web-api/bookings';
+
+    const $ = id => document.getElementById(id);
+
+    let bookings = [];
+    let stops = [];
+
+    const labels = {
+        confirmed: 'Đã đặt vé',
+        boarded: 'Đã lên xe',
+        completed: 'Hoàn thành',
+        cancelled: 'Đã hủy'
+    };
+
+    // CHỐNG CHÈN HTML
+    function esc(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function money(value) {
+        return Number(value || 0)
+            .toLocaleString('vi-VN') + ' đ';
+    }
+
+    function formatDate(value) {
+
+        if (!value) return '—';
+
+        return new Date(value).toLocaleString(
+            'vi-VN',
+            {
+                timeZone: 'Asia/Ho_Chi_Minh'
+            }
+        );
+    }
+
+    // TÍNH GIỜ ĐÓN
+    function pickupTime(booking) {
+
+        if (!booking.trip?.departureTime) {
+            return '—';
+        }
+
+        const start = new Date(
+            booking.trip.departureTime
+        );
+
+        const minutes = Number(
+            booking.pickupStop?.offsetMinutes || 0
+        );
+
+        const time = new Date(
+            start.getTime() + minutes * 60000
+        );
+
+        return formatDate(time);
+    }
+
+    // THÔNG BÁO
+    function notify(message, success = true) {
+
+        const box = $('message');
+
+        box.style.display = 'block';
+
+        box.style.background =
+            success ? '#dcfce7' : '#fee2e2';
+
+        box.style.color =
+            success ? '#15803d' : '#b91c1c';
+
+        box.textContent = message;
+
+        clearTimeout(notify.timer);
+
+        notify.timer = setTimeout(() => {
+            box.style.display = 'none';
+        }, 5000);
+    }
+
+    // GỌI API
+    async function request(url, options = {}) {
+
+        const response = await fetch(url, {
+            ...options,
+
+            credentials: 'same-origin',
+
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Ocean-Web': '1'
+            }
+        });
+
+        if (response.redirected) {
+            location.href = '/login';
+            throw new Error('Phiên đăng nhập đã hết');
+        }
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Có lỗi xảy ra'
+            );
+        }
+
+        return result;
+    }
+
+    // TẢI DANH SÁCH VÉ
+    async function loadBookings() {
+
+        try {
+
+            const [b, s] = await Promise.all([
+                request(API),
+                request('/web-api/stops')
+            ]);
+
+            bookings = b.data || [];
+            stops = s.data || [];
+
+            updateStats();
+            renderBookings();
+
+        } catch (error) {
+
+            $('bookingGrid').innerHTML =
+                '<div class="empty">Không thể tải dữ liệu</div>';
+
+            notify(error.message, false);
+        }
+    }
+
+    // THỐNG KÊ
+    function updateStats() {
+
+        $('total').textContent = bookings.length;
+
+        ['confirmed', 'boarded', 'cancelled']
+            .forEach(status => {
+
+                $(status).textContent =
+                    bookings.filter(
+                        b => b.status === status
+                    ).length;
+            });
+
+        const total = bookings
+            .filter(b =>
+                ['confirmed', 'boarded', 'completed']
+                    .includes(b.status)
+            )
+            .reduce(
+                (sum, b) =>
+                    sum + Number(b.totalPrice || 0),
+                0
+            );
+
+        $('revenue').textContent = money(total);
+    }
+
+    // HIỂN THỊ DANH SÁCH
+    function renderBookings() {
+
+        const keyword =
+            $('search').value.trim().toLowerCase();
+
+        const status = $('filter').value;
+
+        const filtered = bookings.filter(b => {
+
+            const text = [
+                b.bookingCode,
+                b.passenger?.fullname,
+                b.passenger?.email,
+                b.trip?.route?.name,
+                b.trip?.driver?.fullname
+            ].join(' ').toLowerCase();
+
+            return text.includes(keyword) &&
+                (!status || b.status === status);
+        });
+
+        if (!filtered.length) {
+
+            $('bookingGrid').innerHTML =
+                '<div class="empty">Không tìm thấy vé</div>';
+
+            return;
+        }
+
+        $('bookingGrid').innerHTML =
+            filtered.map(b => {
+
+                const trip = b.trip;
+
+                const canEdit =
+                    b.status === 'confirmed' &&
+                    trip?.status === 'scheduled' &&
+                    new Date(trip.departureTime) > new Date();
+
+                const canBoard =
+                    b.status === 'confirmed' &&
+                    ['scheduled', 'departed']
+                        .includes(trip?.status);
+
+                const canComplete =
+                    b.status === 'boarded' &&
+                    trip?.status === 'departed';
+
+                return `
+
+                    <article class="ticket">
+
+                        <div class="ticket-header">
+
+                            <small>OCEAN EXPRESS · E-TICKET</small>
+
+                            <h3>
+                                ${esc(b.bookingCode)}
+                            </h3>
+
+                        </div>
+
+                        <div class="ticket-body">
+
+                            <span class="status ${esc(b.status)}">
+                                ${esc(labels[b.status] || b.status)}
+                            </span>
+
+                            <h2>
+                                ${esc(trip?.route?.name || 'Chuyến xe')}
+                            </h2>
+
+                            <div class="info">
+
+                                👤 Hành khách:
+                                ${esc(b.passenger?.fullname || '—')}
+
+                                <br>
+
+                                🚌 Xe:
+                                ${esc(trip?.vehicle?.name || '—')}
+
+                                <br>
+
+                                Tài xế:
+                                ${esc(trip?.driver?.fullname || '—')}
+
+                                <br>
+
+                                📍 Điểm đón:
+                                ${esc(b.pickupStop?.name || '—')}
+
+                                <br>
+
+                                ⏰ Giờ đón:
+                                ${esc(pickupTime(b))}
+
+                                <br>
+
+                                Ghi chú:
+                                ${esc(b.note || 'Không có')}
+
+                            </div>
+
+                            <div class="line"></div>
+
+                            <div class="amount">
+
+                                <div>
+                                    <small>Số ghế</small>
+                                    <h3>
+                                        ${esc(b.quantity)} ghế
+                                    </h3>
+                                </div>
+
+                                <div>
+                                    <small>Tổng tiền</small>
+                                    <h3>
+                                        ${money(b.totalPrice)}
+                                    </h3>
+                                </div>
+
+                            </div>
+
+                            <div class="actions">
+
+                                ${canEdit ? `
+                                    <button
+                                        class="edit"
+                                        data-action="edit"
+                                        data-id="${esc(b._id)}"
+                                    >
+                                        Đổi điểm đón
+                                    </button>
+
+                                    <button
+                                        class="danger"
+                                        data-action="cancel"
+                                        data-id="${esc(b._id)}"
+                                    >
+                                        Hủy vé
+                                    </button>
+                                ` : ''}
+
+                                ${canBoard ? `
+                                    <button
+                                        class="success"
+                                        data-action="board"
+                                        data-id="${esc(b._id)}"
+                                    >
+                                        Xác nhận lên xe
+                                    </button>
+                                ` : ''}
+
+                                ${canComplete ? `
+                                    <button
+                                        class="success"
+                                        data-action="complete"
+                                        data-id="${esc(b._id)}"
+                                    >
+                                        Hoàn thành vé
+                                    </button>
+                                ` : ''}
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                `;
+
+            }).join('');
+    }
+
+    // MỞ FORM ĐỔI ĐIỂM ĐÓN
+    function openEdit(booking) {
+
+        $('bookingId').value = booking._id;
+
+        const routeId =
+            booking.trip?.route?._id;
+
+        const availableStops = stops.filter(s => {
+
+            const stopRoute =
+                s.route?._id || s.route;
+
+            return String(stopRoute) === String(routeId)
+                && s.active;
+        });
+
+        $('pickupStop').innerHTML =
+
+            '<option value="">Chọn điểm đón</option>' +
+
+            availableStops.map(s => `
+
+                <option value="${esc(s._id)}">
+                    ${esc(s.name)} (+${esc(s.offsetMinutes)} phút)
+                </option>
+
+            `).join('');
+
+        $('pickupStop').value =
+            booking.pickupStop?._id || '';
+
+        $('note').value = booking.note || '';
+
+        $('bookingDialog').showModal();
+    }
+
+    // CẬP NHẬT VÉ
+    $('bookingForm').addEventListener(
+        'submit',
+        async event => {
+
+            event.preventDefault();
+
+            const id = $('bookingId').value;
+
+            const data = {
+                pickupStop: $('pickupStop').value,
+                note: $('note').value.trim()
+            };
+
+            $('saveButton').disabled = true;
+
+            try {
+
+                const result = await request(
+                    API + '/' + id,
+                    {
+                        method: 'PUT',
+                        body: JSON.stringify(data)
+                    }
+                );
+
+                $('bookingDialog').close();
+
+                notify(
+                    result.message ||
+                    'Cập nhật vé thành công'
+                );
+
+                await loadBookings();
+
+            } catch (error) {
+
+                alert(error.message);
+
+            } finally {
+
+                $('saveButton').disabled = false;
+            }
+        }
+    );
+
+    // HỦY VÉ, XÁC NHẬN, HOÀN THÀNH
+    async function changeBooking(id, action) {
+
+        const messages = {
+            cancel: 'Bạn có chắc muốn hủy vé này?',
+            board: 'Xác nhận hành khách đã lên xe?',
+            complete: 'Xác nhận hoàn thành vé?'
+        };
+
+        if (!confirm(messages[action])) return;
+
+        let url = API + '/' + id;
+
+        let method = 'PUT';
+
+        if (action === 'cancel') {
+            method = 'DELETE';
+        } else {
+            url += '/' + action;
+        }
+
+        try {
+
+            const result = await request(url, {
+                method
+            });
+
+            notify(
+                result.message ||
+                'Cập nhật trạng thái thành công'
+            );
+
+            await loadBookings();
+
+        } catch (error) {
+
+            notify(error.message, false);
+        }
+    }
+
+    // XỬ LÝ NÚT THAO TÁC
+    $('bookingGrid').addEventListener(
+        'click',
+        async event => {
+
+            const button =
+                event.target.closest('button[data-id]');
+
+            if (!button || button.disabled) return;
+
+            const booking = bookings.find(
+                b => b._id === button.dataset.id
+            );
+
+            if (!booking) return;
+
+            const action = button.dataset.action;
+
+            if (action === 'edit') {
+                openEdit(booking);
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+                await changeBooking(
+                    booking._id,
+                    action
+                );
+            } finally {
+                button.disabled = false;
+            }
+        }
+    );
+
+    loadBookings();
+
+</script>
+
+</body>
+</html>

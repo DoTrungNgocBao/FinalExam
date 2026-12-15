@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý phương tiện | Ocean Express</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #082f49;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            background: #ffffff22;
+            border-radius: 9px;
+        }
+
+        main {
+            max-width: 1600px;
+            margin: auto;
+            padding: 28px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg, #075985, #0284c7, #38bdf8
+            );
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #e0f2fe;
+            margin: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid #e0f2fe;
+        }
+
+        .stat .icon {
+            font-size: 26px;
+        }
+
+        .stat p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stat h2 {
+            color: #075985;
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 13px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #bae6fd;
+        }
+
+        #search {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        #filter {
+            width: 190px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 17px;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: #0284c7;
+            color: white;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .vehicle-card {
+            background: white;
+            border-radius: 17px;
+            overflow: hidden;
+            border: 1px solid #e0f2fe;
+            box-shadow: 0 5px 20px #07598510;
+            transition: transform .3s,
+                        box-shadow .3s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px #07598522;
+        }
+
+        .vehicle-cover {
+            height: 210px;
+            background: #e0f2fe;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .vehicle-cover img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .vehicle-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .cover-label {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: #082f49dd;
+            color: white;
+            padding: 7px 12px;
+            font-size: 11px;
+            border-radius: 7px;
+            letter-spacing: 1px;
+        }
+
+        .vehicle-body {
+            padding: 20px;
+        }
+
+        .vehicle-body h2 {
+            color: #075985;
+            font-size: 20px;
+            margin: 0 0 12px;
+        }
+
+        .plate {
+            display: inline-block;
+            background: #082f49;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .info {
+            margin: 18px 0;
+            font-size: 14px;
+            color: #475569;
+            line-height: 2;
+        }
+
+        .status {
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            padding: 8px 12px;
+            display: inline-block;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .maintenance {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        dialog {
+            border: none;
+            border-radius: 18px;
+            width: 520px;
+            max-width: 94%;
+            padding: 28px;
+            box-shadow: 0 20px 60px #082f4955;
+        }
+
+        dialog::backdrop {
+            background: #082f4988;
+        }
+
+        dialog h2 {
+            color: #075985;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 17px 0 8px;
+            font-size: 14px;
+        }
+
+        #message {
+            display: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            color: #64748b;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1200px) {
+            .vehicle-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            main {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #filter {
+                width: 100%;
+            }
+
+            header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>🚌 OCEAN EXPRESS</h2>
+
+        <span>👤 <%= admin.fullname %></span>
+
+        <a href="/dashboard">← Tổng quan</a>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h1>🚌 Quản lý phương tiện</h1>
+            <p>
+                OCEAN EXPRESS NHA TRANG — Đội xe hiện đại,
+                kết nối mọi hành trình.
+            </p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat">
+                <div class="icon">🚌</div>
+                <p>Tổng phương tiện</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat">
+                <div class="icon">✅</div>
+                <p>Sẵn sàng</p>
+                <h2 id="available">0</h2>
+            </div>
+
+            <div class="stat">
+                <div class="icon">🔧</div>
+                <p>Đang bảo trì</p>
+                <h2 id="maintenance">0</h2>
+            </div>
+
+            <div class="stat">
+                <div class="icon">💺</div>
+                <p>Tổng sức chứa</p>
+                <h2 id="totalSeats">0</h2>
+            </div>
+
+        </section>
+
+        <div id="message"></div>
+
+        <div class="toolbar">
+
+            <input
+                id="search"
+                placeholder="Tìm tên xe, biển số..."
+                oninput="renderVehicles()"
+            >
+
+            <select
+                id="filter"
+                onchange="renderVehicles()"
+            >
+                <option value="">Tất cả trạng thái</option>
+                <option value="available">Sẵn sàng</option>
+                <option value="maintenance">Bảo trì</option>
+                <option value="inactive">Ngừng hoạt động</option>
+            </select>
+
+            <button
+                class="secondary"
+                onclick="loadVehicles()"
+            >
+                ↻ Làm mới
+            </button>
+
+            <button
+                class="primary"
+                onclick="openCreate()"
+            >
+                + Thêm phương tiện
+            </button>
+
+        </div>
+
+        <section class="vehicle-grid" id="vehicleGrid">
+            <div class="empty">
+                Đang tải dữ liệu...
+            </div>
+        </section>
+
+    </main>
+
+    <dialog id="vehicleDialog">
+
+        <h2 id="formTitle">Thêm phương tiện</h2>
+
+        <form id="vehicleForm">
+
+            <input type="hidden" id="vehicleId">
+
+            <label>Biển số xe</label>
+            <input
+                id="plateNumber"
+                placeholder="79B-005.05"
+                required
+            >
+
+            <label>Tên phương tiện</label>
+            <input
+                id="name"
+                placeholder="Ocean Luxury 12"
+                required
+            >
+
+            <label>Loại phương tiện</label>
+            <select id="type">
+                <option value="minibus">Minibus</option>
+                <option value="bus">Bus</option>
+                <option value="limousine">Limousine</option>
+            </select>
+
+            <label>Sức chứa (số ghế)</label>
+            <input
+                id="capacity"
+                type="number"
+                min="1"
+                step="1"
+                required
+            >
+
+            <label>Trạng thái</label>
+            <select id="status">
+                <option value="available">Sẵn sàng</option>
+                <option value="maintenance">Bảo trì</option>
+                <option value="inactive">Ngừng hoạt động</option>
+            </select>
+
+            <div class="actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    onclick="vehicleDialog.close()"
+                >
+                    Hủy
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary"
+                    id="saveButton"
+                >
+                    Lưu phương tiện
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <footer>
+        © 2026 OCEAN EXPRESS NHA TRANG |
+        Developed by Đỗ Trung Ngọc Bảo
+    </footer>
+
+    <script>
+
+        const API = '/web-api/vehicles';
+
+        const $ = id => document.getElementById(id);
+
+        const vehicleDialog = $('vehicleDialog');
+
+        let vehicles = [];
+
+        const statusLabels = {
+            available: 'Sẵn sàng',
+            maintenance: 'Đang bảo trì',
+            inactive: 'Ngừng hoạt động'
+        };
+
+        const typeLabels = {
+            minibus: 'Minibus',
+            bus: 'Bus',
+            limousine: 'Limousine'
+        };
+
+        // ẢNH RIÊNG CỦA TỪNG XE
+        function getVehicleImage(vehicle) {
+
+            const images = {
+                '79B-001.01': '/images/mini16.jpg',
+                '79B-002.02': '/images/bus29.jpg',
+                '79B-003.03': '/images/limousine.jpg',
+                '79B-004.04': '/images/coach45.jpg'
+            };
+
+            if (images[vehicle.plateNumber]) {
+                return images[vehicle.plateNumber];
+            }
+
+            if (vehicle.type === 'limousine') {
+                return '/images/limousine.jpg';
+            }
+
+            if (vehicle.type === 'minibus') {
+                return '/images/mini16.jpg';
+            }
+
+            if (vehicle.capacity >= 40) {
+                return '/images/coach45.jpg';
+            }
+
+            return '/images/bus29.jpg';
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // THÔNG BÁO
+        function notify(message, success = true) {
+
+            const box = $('message');
+
+            box.style.display = 'block';
+
+            box.style.background =
+                success ? '#dcfce7' : '#fee2e2';
+
+            box.style.color =
+                success ? '#15803d' : '#b91c1c';
+
+            box.textContent = message;
+
+            clearTimeout(notify.timer);
+
+            notify.timer = setTimeout(() => {
+                box.style.display = 'none';
+            }, 5000);
+        }
+
+        // GỌI BACKEND
+        async function request(url, options = {}) {
+
+            const response = await fetch(url, {
+                ...options,
+                credentials: 'same-origin',
+
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Ocean-Web': '1'
+                }
+            });
+
+            if (response.redirected) {
+                window.location.href = '/login';
+
+                throw new Error(
+                    'Phiên đăng nhập đã hết'
+                );
+            }
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || 'Có lỗi xảy ra'
+                );
+            }
+
+            return result;
+        }
+
+        // LẤY DANH SÁCH PHƯƠNG TIỆN
+        async function loadVehicles() {
+
+            try {
+
+                const result = await request(API);
+
+                vehicles = result.data || [];
+
+                updateStats();
+
+                renderVehicles();
+
+            } catch (error) {
+
+                $('vehicleGrid').innerHTML =
+                    '<div class="empty">Không thể tải dữ liệu</div>';
+
+                notify(error.message, false);
+            }
+        }
+
+        // THỐNG KÊ
+        function updateStats() {
+
+            $('total').textContent = vehicles.length;
+
+            $('available').textContent =
+                vehicles.filter(
+                    v => v.status === 'available'
+                ).length;
+
+            $('maintenance').textContent =
+                vehicles.filter(
+                    v => v.status === 'maintenance'
+                ).length;
+
+            $('totalSeats').textContent =
+                vehicles.reduce(
+                    (sum, v) => sum + Number(v.capacity || 0),
+                    0
+                );
+        }
+
+        // HIỂN THỊ PHƯƠNG TIỆN
+        function renderVehicles() {
+
+            const keyword =
+                $('search').value.trim().toLowerCase();
+
+            const status = $('filter').value;
+
+            const filtered = vehicles.filter(v => {
+
+                const matched =
+                    String(v.name || '')
+                        .toLowerCase()
+                        .includes(keyword) ||
+
+                    String(v.plateNumber || '')
+                        .toLowerCase()
+                        .includes(keyword);
+
+                return matched &&
+                    (!status || v.status === status);
+            });
+
+            if (!filtered.length) {
+
+                $('vehicleGrid').innerHTML =
+                    '<div class="empty">Không tìm thấy phương tiện</div>';
+
+                return;
+            }
+
+            $('vehicleGrid').innerHTML =
+                filtered.map(v => `
+
+                    <article class="vehicle-card">
+
+                        <div class="vehicle-cover">
+
+                            <img
+                                src="${getVehicleImage(v)}"
+                                alt="${escapeHtml(v.name)}"
+                                onerror="this.onerror=null;this.src='/images/mini16.jpg';"
+                            >
+
+                            <span class="cover-label">
+                                OCEAN EXPRESS
+                            </span>
+
+                        </div>
+
+                        <div class="vehicle-body">
+
+                            <h2>${escapeHtml(v.name)}</h2>
+
+                            <span class="plate">
+                                ${escapeHtml(v.plateNumber)}
+                            </span>
+
+                            <div class="info">
+
+                                Loại xe:
+                                ${escapeHtml(typeLabels[v.type] || v.type)}
+
+                                <br>
+
+                                💺 Sức chứa:
+                                ${escapeHtml(v.capacity)} ghế
+
+                            </div>
+
+                            <span class="status ${escapeHtml(v.status)}">
+
+                                ● ${escapeHtml(statusLabels[v.status] || v.status)}
+
+                            </span>
+
+                            <div class="actions">
+
+                                <button
+                                    class="edit"
+                                    data-action="edit"
+                                    data-id="${escapeHtml(v._id)}"
+                                >
+                                    ✎ Sửa
+                                </button>
+
+                                <button
+                                    class="delete"
+                                    data-action="delete"
+                                    data-id="${escapeHtml(v._id)}"
+                                >
+                                    Xóa
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                `).join('');
+        }
+
+        // XỬ LÝ NÚT SỬA, XÓA
+        $('vehicleGrid').addEventListener(
+            'click',
+            event => {
+
+                const button =
+                    event.target.closest('button[data-id]');
+
+                if (!button) return;
+
+                if (button.dataset.action === 'edit') {
+                    openEdit(button.dataset.id);
+                }
+
+                if (button.dataset.action === 'delete') {
+                    deleteVehicle(button.dataset.id);
+                }
+            }
+        );
+
+        // THÊM PHƯƠNG TIỆN
+        function openCreate() {
+
+            $('vehicleForm').reset();
+
+            $('vehicleId').value = '';
+
+            $('formTitle').textContent =
+                'Thêm phương tiện';
+
+            $('status').value = 'available';
+
+            vehicleDialog.showModal();
+        }
+
+        // SỬA PHƯƠNG TIỆN
+        function openEdit(id) {
+
+            const v = vehicles.find(
+                item => item._id === id
+            );
+
+            if (!v) return;
+
+            $('vehicleId').value = v._id;
+
+            $('formTitle').textContent =
+                'Cập nhật phương tiện';
+
+            $('plateNumber').value = v.plateNumber;
+            $('name').value = v.name;
+            $('type').value = v.type;
+            $('capacity').value = v.capacity;
+            $('status').value = v.status;
+
+            vehicleDialog.showModal();
+        }
+
+        // LƯU DỮ LIỆU
+        $('vehicleForm').addEventListener(
+            'submit',
+            async event => {
+
+                event.preventDefault();
+
+                const id = $('vehicleId').value;
+
+                const data = {
+
+                    plateNumber:
+                        $('plateNumber').value.trim().toUpperCase(),
+
+                    name: $('name').value.trim(),
+
+                    type: $('type').value,
+
+                    capacity: Number($('capacity').value),
+
+                    status: $('status').value
+                };
+
+                if (
+                    !data.plateNumber ||
+                    !data.name ||
+                    !Number.isInteger(data.capacity) ||
+                    data.capacity < 1
+                ) {
+
+                    alert('Thông tin phương tiện không hợp lệ');
+
+                    return;
+                }
+
+                $('saveButton').disabled = true;
+
+                try {
+
+                    const result = await request(
+                        id ? `${API}/${id}` : API,
+                        {
+                            method: id ? 'PUT' : 'POST',
+                            body: JSON.stringify(data)
+                        }
+                    );
+
+                    vehicleDialog.close();
+
+                    notify(
+                        result.message ||
+                        'Lưu phương tiện thành công'
+                    );
+
+                    await loadVehicles();
+
+                } catch (error) {
+
+                    alert(error.message);
+
+                } finally {
+
+                    $('saveButton').disabled = false;
+                }
+            }
+        );
+
+        // XÓA PHƯƠNG TIỆN
+        async function deleteVehicle(id) {
+
+            if (!confirm('Bạn có chắc muốn xóa phương tiện này?')) {
+                return;
+            }
+
+            try {
+
+                const result = await request(
+                    `${API}/${id}`,
+                    {
+                        method: 'DELETE'
+                    }
+                );
+
+                notify(
+                    result.message ||
+                    'Xóa phương tiện thành công'
+                );
+
+                await loadVehicles();
+
+            } catch (error) {
+
+                notify(error.message, false);
+            }
+        }
+
+        loadVehicles();
+
+    </script>
+
+</body>
+</html>

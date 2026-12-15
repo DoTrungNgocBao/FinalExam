@@ -1,0 +1,1317 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý chuyến xe | Ocean Express</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #082f49;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            background: #ffffff22;
+            border-radius: 9px;
+        }
+
+        main {
+            max-width: 1500px;
+            margin: auto;
+            padding: 28px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg, #075985, #0284c7, #38bdf8
+            );
+
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #e0f2fe;
+            margin: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid #e0f2fe;
+        }
+
+        .stat p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stat h2 {
+            color: #075985;
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        #search {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        #filter {
+            width: 200px;
+        }
+
+        button {
+            padding: 12px 17px;
+            border: none;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            color: white;
+            background: #0284c7;
+        }
+
+        .secondary {
+            color: #334155;
+            background: #e2e8f0;
+        }
+
+        .edit {
+            color: #0369a1;
+            background: #e0f2fe;
+        }
+
+        .delete {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .change {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .trip-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .trip-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #e0f2fe;
+            box-shadow: 0 5px 20px #07598510;
+        }
+
+        .cover {
+            height: 180px;
+            background: #e0f2fe;
+            overflow: hidden;
+        }
+
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .trip-body {
+            padding: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .trip-body h2 {
+            color: #075985;
+            font-size: 20px;
+            margin: 0 0 14px;
+        }
+
+        .schedule {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #f0f9ff;
+            padding: 17px;
+            border-radius: 12px;
+            margin: 18px 0;
+        }
+
+        .time {
+            color: #075985;
+            font-weight: bold;
+            font-size: 26px;
+        }
+
+        .place {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .arrow {
+            color: #0284c7;
+            font-size: 25px;
+        }
+
+        .info {
+            color: #475569;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .scheduled {
+            color: #0369a1;
+            background: #e0f2fe;
+        }
+
+        .departed {
+            color: #b45309;
+            background: #fef3c7;
+        }
+
+        .completed {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .cancelled {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .progress {
+            height: 9px;
+            border-radius: 20px;
+            background: #e0f2fe;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #0284c7;
+            border-radius: 20px;
+        }
+
+        .seats {
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .price {
+            color: #075985;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .price small {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        dialog {
+            border: none;
+            border-radius: 20px;
+            width: 600px;
+            max-width: 94%;
+            padding: 28px;
+            box-shadow: 0 20px 60px #082f4955;
+        }
+
+        dialog::backdrop {
+            background: #082f4988;
+        }
+
+        dialog h2 {
+            color: #075985;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-actions {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        #message {
+            display: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            padding: 40px;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        @media (max-width: 1100px) {
+            .trip-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            main {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .trip-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #filter {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🚌 OCEAN EXPRESS</h2>
+
+    <span>👤 <%= admin.fullname %></span>
+
+    <a href="/dashboard">← Tổng quan</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>📅 Quản lý chuyến xe</h1>
+
+        <p>
+            Lập lịch, phân công tài xế và điều hành
+            các chuyến xe Ocean Express Nha Trang.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div>📅</div>
+            <p>Tổng chuyến xe</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat">
+            <div>🚌</div>
+            <p>Đã lên lịch</p>
+            <h2 id="scheduled">0</h2>
+        </div>
+
+        <div class="stat">
+            <div>🎫</div>
+            <p>Ghế đã đặt (chuyến đã lên lịch)</p>
+            <h2 id="booked">0</h2>
+        </div>
+
+        <div class="stat">
+            <div>💺</div>
+            <p>Ghế còn trống (chuyến đã lên lịch)</p>
+            <h2 id="available">0</h2>
+        </div>
+
+    </section>
+
+    <div id="message"></div>
+
+    <div class="toolbar">
+
+        <input
+            id="search"
+            placeholder="Tìm tuyến đường, tài xế, biển số..."
+            oninput="renderTrips()"
+        >
+
+        <select id="filter" onchange="renderTrips()">
+            <option value="">Tất cả trạng thái</option>
+            <option value="scheduled">Đã lên lịch</option>
+            <option value="departed">Đang di chuyển</option>
+            <option value="completed">Hoàn thành</option>
+            <option value="cancelled">Đã hủy</option>
+        </select>
+
+        <button class="secondary" onclick="loadTrips()">
+            ↻ Làm mới
+        </button>
+
+        <button class="primary" onclick="openCreate()">
+            + Thêm chuyến xe
+        </button>
+
+    </div>
+
+    <section class="trip-grid" id="tripGrid">
+        <div class="empty">Đang tải dữ liệu...</div>
+    </section>
+
+</main>
+
+<!-- FORM THÊM VÀ SỬA -->
+<dialog id="tripDialog">
+
+    <h2 id="formTitle">Thêm chuyến xe</h2>
+
+    <form id="tripForm">
+
+        <input type="hidden" id="tripId">
+
+        <label>Tuyến đường</label>
+        <select id="route" required></select>
+
+        <label>Phương tiện</label>
+        <select id="vehicle" required></select>
+
+        <label>Tài xế</label>
+        <select id="driver" required></select>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Khởi hành (giờ Việt Nam)</label>
+                <input
+                    type="datetime-local"
+                    id="departureTime"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Đến nơi (giờ Việt Nam)</label>
+                <input
+                    type="datetime-local"
+                    id="arrivalTime"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <label>Giá vé mỗi ghế (VNĐ)</label>
+
+        <input
+            type="number"
+            id="price"
+            min="0"
+            required
+        >
+
+        <div class="form-actions">
+
+            <button
+                type="button"
+                class="secondary"
+                onclick="document.getElementById('tripDialog').close()"
+            >
+                Hủy
+            </button>
+
+            <button
+                type="submit"
+                class="primary"
+                id="saveButton"
+            >
+                Lưu chuyến xe
+            </button>
+
+        </div>
+
+    </form>
+</dialog>
+
+<!-- FORM CẬP NHẬT TRẠNG THÁI -->
+<dialog id="statusDialog">
+
+    <h2>Cập nhật trạng thái chuyến xe</h2>
+
+    <form id="statusForm">
+
+        <input type="hidden" id="statusId">
+
+        <label>Trạng thái mới</label>
+        <select id="newStatus" required></select>
+
+        <div class="form-actions">
+
+            <button
+                type="button"
+                class="secondary"
+                onclick="document.getElementById('statusDialog').close()"
+            >
+                Hủy
+            </button>
+
+            <button
+                type="submit"
+                class="primary"
+                id="statusButton"
+            >
+                Cập nhật
+            </button>
+
+        </div>
+
+    </form>
+</dialog>
+
+<footer>
+    © 2026 OCEAN EXPRESS NHA TRANG |
+    Developed by Đỗ Trung Ngọc Bảo
+</footer>
+
+<script>
+
+    const API = '/web-api/trips';
+
+    const $ = id => document.getElementById(id);
+
+    let trips = [];
+    let routes = [];
+    let vehicles = [];
+    let drivers = [];
+    let loaded = false;
+
+    const labels = {
+        scheduled: 'Đã lên lịch',
+        departed: 'Đang di chuyển',
+        completed: 'Hoàn thành',
+        cancelled: 'Đã hủy'
+    };
+
+    // CHỐNG CHÈN HTML
+    function esc(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    // ẢNH XE
+    function getImage(vehicle) {
+
+        const images = {
+            '79B-001.01': '/images/mini16.jpg',
+            '79B-002.02': '/images/bus29.jpg',
+            '79B-003.03': '/images/limousine.jpg',
+            '79B-004.04': '/images/coach45.jpg'
+        };
+
+        return images[vehicle?.plateNumber] ||
+            '/images/mini16.jpg';
+    }
+
+    // ĐỊNH DẠNG GIỜ VIỆT NAM
+    function formatTime(value) {
+        return new Date(value).toLocaleTimeString(
+            'vi-VN',
+            {
+                hour: '2-digit',
+                minute: '2-digit',
+                timeZone: 'Asia/Ho_Chi_Minh'
+            }
+        );
+    }
+
+    function formatDate(value) {
+        return new Date(value).toLocaleDateString(
+            'vi-VN',
+            {
+                timeZone: 'Asia/Ho_Chi_Minh'
+            }
+        );
+    }
+
+    // CHUYỂN UTC SANG DATETIME-LOCAL GIỜ VIỆT NAM
+    function toLocalInput(value) {
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return '';
+        }
+
+        return new Date(
+            date.getTime() + 7 * 60 * 60 * 1000
+        ).toISOString().slice(0, 16);
+    }
+
+    // THÔNG BÁO
+    function notify(message, success = true) {
+
+        const box = $('message');
+
+        box.style.display = 'block';
+
+        box.style.background =
+            success ? '#dcfce7' : '#fee2e2';
+
+        box.style.color =
+            success ? '#15803d' : '#b91c1c';
+
+        box.textContent = message;
+
+        clearTimeout(notify.timer);
+
+        notify.timer = setTimeout(() => {
+            box.style.display = 'none';
+        }, 5000);
+    }
+
+    // GỌI API
+    async function request(url, options = {}) {
+
+        const response = await fetch(url, {
+            ...options,
+
+            credentials: 'same-origin',
+
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Ocean-Web': '1'
+            }
+        });
+
+        if (response.redirected) {
+            location.href = '/login';
+
+            throw new Error('Phiên đăng nhập đã hết');
+        }
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Có lỗi xảy ra'
+            );
+        }
+
+        return result;
+    }
+
+    // LẤY DỮ LIỆU
+    async function loadTrips() {
+
+        loaded = false;
+
+        try {
+
+            const [t, r, v, d] = await Promise.all([
+
+                request('/web-api/trips'),
+                request('/web-api/routes'),
+                request('/web-api/vehicles'),
+                request('/web-api/drivers')
+
+            ]);
+
+            trips = t.data || [];
+            routes = r.data || [];
+            vehicles = v.data || [];
+            drivers = d.data || [];
+
+            loaded = true;
+
+            updateStats();
+            renderTrips();
+
+        } catch (error) {
+
+            $('tripGrid').innerHTML =
+                '<div class="empty">Không thể tải dữ liệu</div>';
+
+            notify(error.message, false);
+        }
+    }
+
+    // THỐNG KÊ
+    function updateStats() {
+
+        const scheduledTrips = trips.filter(
+            t => t.status === 'scheduled'
+        );
+
+        $('total').textContent = trips.length;
+
+        $('scheduled').textContent =
+            scheduledTrips.length;
+
+        $('booked').textContent =
+            scheduledTrips.reduce(
+                (sum, t) =>
+                    sum + Number(t.bookedSeats || 0),
+                0
+            );
+
+        $('available').textContent =
+            scheduledTrips.reduce(
+                (sum, t) => sum + Math.max(
+                    0,
+                    Number(t.capacity || 0) -
+                    Number(t.bookedSeats || 0)
+                ),
+                0
+            );
+    }
+
+    // HIỂN THỊ DANH SÁCH
+    function renderTrips() {
+
+        const keyword =
+            $('search').value.trim().toLowerCase();
+
+        const status = $('filter').value;
+
+        const filtered = trips.filter(t => {
+
+            const text = [
+                t.route?.code,
+                t.route?.name,
+                t.vehicle?.name,
+                t.vehicle?.plateNumber,
+                t.driver?.fullname
+            ].join(' ').toLowerCase();
+
+            return text.includes(keyword) &&
+                (!status || t.status === status);
+        });
+
+        if (!filtered.length) {
+
+            $('tripGrid').innerHTML =
+                '<div class="empty">Không tìm thấy chuyến xe</div>';
+
+            return;
+        }
+
+        $('tripGrid').innerHTML = filtered.map(t => {
+
+            const booked = Number(t.bookedSeats || 0);
+            const capacity = Number(t.capacity || 0);
+
+            const available =
+                Math.max(0, capacity - booked);
+
+            const percent = capacity > 0
+                ? Math.min(100, Math.max(0, booked / capacity * 100))
+                : 0;
+
+            const canEdit =
+                t.status === 'scheduled' &&
+                booked === 0;
+
+            const canChange = [
+                'scheduled',
+                'departed'
+            ].includes(t.status);
+
+            const canDelete = [
+                'scheduled',
+                'cancelled'
+            ].includes(t.status) && booked === 0;
+
+            return `
+
+                <article class="trip-card">
+
+                    <div class="cover">
+
+                        <img
+                            src="${esc(getImage(t.vehicle))}"
+                            alt="${esc(t.vehicle?.name || 'Xe đưa đón')}"
+                            onerror="this.onerror=null;this.src='/images/mini16.jpg';"
+                        >
+
+                    </div>
+
+                    <div class="trip-body">
+
+                        <h2>
+                            ${esc(t.route?.code || '')}
+                            -
+                            ${esc(t.route?.name || 'Chuyến xe')}
+                        </h2>
+
+                        <span class="status ${esc(t.status)}">
+                            ${esc(labels[t.status] || t.status)}
+                        </span>
+
+                        <div class="schedule">
+
+                            <div>
+                                <div class="time">
+                                    ${formatTime(t.departureTime)}
+                                </div>
+
+                                <div class="place">
+                                    ${esc(t.route?.origin)}
+                                </div>
+
+                                <div class="place">
+                                    ${formatDate(t.departureTime)}
+                                </div>
+                            </div>
+
+                            <div class="arrow">→</div>
+
+                            <div>
+                                <div class="time">
+                                    ${formatTime(t.arrivalTime)}
+                                </div>
+
+                                <div class="place">
+                                    ${esc(t.route?.destination)}
+                                </div>
+
+                                <div class="place">
+                                    ${formatDate(t.arrivalTime)}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="info">
+
+                            🚌 Xe:
+                            ${esc(t.vehicle?.name || '')}
+
+                            <br>
+
+                            Biển số:
+                            ${esc(t.vehicle?.plateNumber || '')}
+
+                            <br>
+
+                            👤 Tài xế:
+                            ${esc(t.driver?.fullname || '')}
+
+                        </div>
+
+                        <p class="seats">
+                            Đã đặt ${booked}/${capacity} ghế
+                        </p>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar"
+                                style="width:${percent}%"
+                            ></div>
+                        </div>
+
+                        <div class="seats">
+                            Còn trống ${available} ghế
+                        </div>
+
+                        <div class="price">
+
+                            ${Number(t.price).toLocaleString('vi-VN')} đ
+
+                            <small>/ ghế</small>
+
+                        </div>
+
+                        <div class="actions">
+
+                            <button
+                                class="edit"
+                                data-action="edit"
+                                data-id="${esc(t._id)}"
+                                ${canEdit ? '' : 'disabled'}
+                            >
+                                Sửa
+                            </button>
+
+                            <button
+                                class="change"
+                                data-action="status"
+                                data-id="${esc(t._id)}"
+                                ${canChange ? '' : 'disabled'}
+                            >
+                                Trạng thái
+                            </button>
+
+                            <button
+                                class="delete"
+                                data-action="delete"
+                                data-id="${esc(t._id)}"
+                                ${canDelete ? '' : 'disabled'}
+                            >
+                                Xóa
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }).join('');
+    }
+
+    // DANH SÁCH LỰA CHỌN
+    function fillOptions(id, list, label, selected = '') {
+
+        $(id).innerHTML =
+            '<option value="">-- Chọn --</option>' +
+
+            list.map(item => `
+                <option value="${esc(item._id)}">
+                    ${esc(label(item))}
+                </option>
+            `).join('');
+
+        $(id).value = selected;
+    }
+
+    // MỞ FORM
+    function openForm(trip = null) {
+
+        if (!loaded) {
+            notify('Dữ liệu chưa tải xong', false);
+            return;
+        }
+
+        $('tripForm').reset();
+
+        $('tripId').value = trip?._id || '';
+
+        $('formTitle').textContent = trip
+            ? 'Cập nhật chuyến xe'
+            : 'Thêm chuyến xe';
+
+        fillOptions(
+            'route',
+            routes.filter(
+                r => r.active ||
+                    r._id === trip?.route?._id
+            ),
+            r => r.code + ' - ' + r.name,
+            trip?.route?._id || ''
+        );
+
+        fillOptions(
+            'vehicle',
+            vehicles.filter(
+                v => v.status === 'available' ||
+                    v._id === trip?.vehicle?._id
+            ),
+            v => v.name + ' - ' + v.plateNumber +
+                ' (' + v.capacity + ' ghế)',
+            trip?.vehicle?._id || ''
+        );
+
+        fillOptions(
+            'driver',
+            drivers.filter(
+                d => d.active ||
+                    d._id === trip?.driver?._id
+            ),
+            d => d.fullname,
+            trip?.driver?._id || ''
+        );
+
+        if (trip) {
+
+            $('departureTime').value =
+                toLocalInput(trip.departureTime);
+
+            $('arrivalTime').value =
+                toLocalInput(trip.arrivalTime);
+
+            $('price').value = trip.price;
+
+        } else {
+
+            const start = new Date(
+                Date.now() + 24 * 60 * 60 * 1000
+            );
+
+            start.setSeconds(0, 0);
+
+            $('departureTime').value =
+                toLocalInput(start);
+
+            $('arrivalTime').value =
+                toLocalInput(
+                    new Date(start.getTime() + 60 * 60 * 1000)
+                );
+        }
+
+        $('tripDialog').showModal();
+    }
+
+    function openCreate() {
+        openForm();
+    }
+
+    // TỰ ĐỘNG TÍNH GIÁ VÀ GIỜ ĐẾN
+    function updateArrival() {
+
+        const route = routes.find(
+            r => r._id === $('route').value
+        );
+
+        if (!route || !$('departureTime').value) {
+            return;
+        }
+
+        const start = new Date(
+            $('departureTime').value + ':00+07:00'
+        );
+
+        if (Number.isNaN(start.getTime())) {
+            return;
+        }
+
+        const end = new Date(
+            start.getTime() +
+            Number(route.duration || 60) * 60000
+        );
+
+        $('arrivalTime').value =
+            toLocalInput(end);
+    }
+
+    $('route').addEventListener('change', () => {
+
+        const route = routes.find(
+            r => r._id === $('route').value
+        );
+
+        if (route) {
+            $('price').value = route.price;
+            updateArrival();
+        }
+    });
+
+    $('departureTime').addEventListener(
+        'change',
+        updateArrival
+    );
+
+    // LƯU CHUYẾN XE
+    $('tripForm').addEventListener(
+        'submit',
+        async event => {
+
+            event.preventDefault();
+
+            const id = $('tripId').value;
+
+            const departureTime = new Date(
+                $('departureTime').value + ':00+07:00'
+            );
+
+            const arrivalTime = new Date(
+                $('arrivalTime').value + ':00+07:00'
+            );
+
+            if (
+                Number.isNaN(departureTime.getTime()) ||
+                Number.isNaN(arrivalTime.getTime()) ||
+                departureTime <= new Date() ||
+                arrivalTime <= departureTime
+            ) {
+                alert('Thời gian chuyến xe không hợp lệ');
+                return;
+            }
+
+            const data = {
+                route: $('route').value,
+                vehicle: $('vehicle').value,
+                driver: $('driver').value,
+                departureTime: departureTime.toISOString(),
+                arrivalTime: arrivalTime.toISOString(),
+                price: Number($('price').value)
+            };
+
+            $('saveButton').disabled = true;
+
+            try {
+
+                const result = await request(
+                    id ? API + '/' + id : API,
+                    {
+                        method: id ? 'PUT' : 'POST',
+                        body: JSON.stringify(data)
+                    }
+                );
+
+                $('tripDialog').close();
+
+                notify(
+                    result.message ||
+                    'Lưu chuyến xe thành công'
+                );
+
+                await loadTrips();
+
+            } catch (error) {
+
+                alert(error.message);
+
+            } finally {
+
+                $('saveButton').disabled = false;
+            }
+        }
+    );
+
+    // CẬP NHẬT TRẠNG THÁI
+    function openStatus(trip) {
+
+        $('statusId').value = trip._id;
+
+        const allowed = {
+            scheduled: ['departed', 'cancelled'],
+            departed: ['completed']
+        };
+
+        const options = allowed[trip.status] || [];
+
+        if (!options.length) return;
+
+        $('newStatus').innerHTML =
+            options.map(status => `
+                <option value="${status}">
+                    ${labels[status]}
+                </option>
+            `).join('');
+
+        $('statusDialog').showModal();
+    }
+
+    $('statusForm').addEventListener(
+        'submit',
+        async event => {
+
+            event.preventDefault();
+
+            const id = $('statusId').value;
+            const status = $('newStatus').value;
+
+            if (!confirm('Xác nhận thay đổi trạng thái chuyến xe?')) {
+                return;
+            }
+
+            $('statusButton').disabled = true;
+
+            try {
+
+                const result = await request(
+                    API + '/' + id + '/status',
+                    {
+                        method: 'PUT',
+                        body: JSON.stringify({ status })
+                    }
+                );
+
+                $('statusDialog').close();
+
+                notify(
+                    result.message ||
+                    'Cập nhật trạng thái thành công'
+                );
+
+                await loadTrips();
+
+            } catch (error) {
+
+                alert(error.message);
+
+            } finally {
+
+                $('statusButton').disabled = false;
+            }
+        }
+    );
+
+    // XÓA CHUYẾN XE
+    async function deleteTrip(id) {
+
+        if (!confirm('Bạn có chắc muốn xóa chuyến xe này?')) {
+            return;
+        }
+
+        try {
+
+            const result = await request(
+                API + '/' + id,
+                {
+                    method: 'DELETE'
+                }
+            );
+
+            notify(
+                result.message ||
+                'Xóa chuyến xe thành công'
+            );
+
+            await loadTrips();
+
+        } catch (error) {
+
+            notify(error.message, false);
+        }
+    }
+
+    // XỬ LÝ CÁC NÚT THAO TÁC
+    $('tripGrid').addEventListener('click', event => {
+
+        const button =
+            event.target.closest('button[data-id]');
+
+        if (!button || button.disabled) return;
+
+        const trip = trips.find(
+            t => t._id === button.dataset.id
+        );
+
+        if (!trip) return;
+
+        if (button.dataset.action === 'edit') {
+            openForm(trip);
+        }
+
+        if (button.dataset.action === 'status') {
+            openStatus(trip);
+        }
+
+        if (button.dataset.action === 'delete') {
+            deleteTrip(trip._id);
+        }
+    });
+
+    loadTrips();
+
+</script>
+
+</body>
+</html>

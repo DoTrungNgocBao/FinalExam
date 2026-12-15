@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Ocean Express</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7fc;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: #082f49;
+            color: white;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            padding: 25px 18px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 12px 0 25px;
+            text-align: center;
+            border-bottom: 1px solid #ffffff22;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+            margin: 8px 0;
+        }
+
+        .logo p {
+            color: #7dd3fc;
+            font-size: 12px;
+        }
+
+        .menu-title {
+            color: #7dd3fc;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 30px 12px 15px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 14px 12px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background .2s, color .2s;
+        }
+
+        .menu a.active {
+            background: #0284c7;
+            color: white;
+        }
+
+        .menu a:hover {
+            background: #0369a1;
+            color: white;
+        }
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header strong {
+            color: #075985;
+        }
+
+        .logout {
+            border: none;
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout:hover {
+            background: #fecaca;
+        }
+
+        .content {
+            padding: 28px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #075985,
+                #0284c7,
+                #38bdf8
+            );
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: 29px;
+        }
+
+        .hero p {
+            margin: 0;
+            color: #e0f2fe;
+            line-height: 1.7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat {
+            display: block;
+            text-decoration: none;
+            background: white;
+            border: 1px solid #e0f2fe;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 4px 15px #07598509;
+            transition: transform .2s,
+                        box-shadow .2s;
+        }
+
+        .stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px #07598520;
+            border-color: #38bdf8;
+        }
+
+        .stat-icon {
+            font-size: 27px;
+        }
+
+        .stat p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 12px 0;
+        }
+
+        .stat h2 {
+            font-size: 30px;
+            color: #075985;
+            margin: 0;
+        }
+
+        .revenue {
+            background: linear-gradient(
+                135deg, #0369a1, #0e7490
+            );
+            color: white;
+            border-radius: 15px;
+            padding: 26px;
+            margin: 25px 0;
+        }
+
+        .revenue h2 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            border: 1px solid #e0f2fe;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .panel h2 {
+            margin: 0;
+            color: #075985;
+            font-size: 21px;
+        }
+
+        .view-all {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .view-all:hover {
+            background: #bae6fd;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f0f9ff;
+            color: #075985;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .confirmed {
+            color: #0369a1;
+            background: #e0f2fe;
+        }
+
+        .boarded, .completed {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .cancelled {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1100px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .hero {
+                padding: 22px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                padding: 15px;
+            }
+
+            .revenue h2 {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENU BÊN TRÁI -->
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div style="font-size:40px">🚌</div>
+
+            <h2>OCEAN EXPRESS</h2>
+
+            <p>NHA TRANG · SHUTTLE</p>
+
+        </div>
+
+        <div class="menu-title">
+            QUẢN TRỊ HỆ THỐNG
+        </div>
+
+        <nav class="menu">
+
+            <a class="active" href="/dashboard">
+                ▦ Tổng quan
+            </a>
+
+            <a href="/admin/routes">
+                🛣️ Tuyến đường
+            </a>
+
+            <a href="/admin/stops">
+                📍 Điểm đón
+            </a>
+
+            <a href="/admin/vehicles">
+                🚌 Phương tiện
+            </a>
+
+            <a href="/admin/drivers">
+                👤 Tài xế
+            </a>
+
+            <a href="/admin/trips">
+                📅 Chuyến xe
+            </a>
+
+            <a href="/admin/bookings">
+                🎫 Quản lý vé
+            </a>
+
+            <a href="/admin/passengers">
+                👥 Hành khách
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="main">
+
+        <header>
+
+            <strong>
+                HỆ THỐNG ĐIỀU HÀNH
+            </strong>
+
+            <div>
+                👤 <%= admin.fullname %>
+            </div>
+
+            <form method="POST" action="/logout">
+
+                <button class="logout" type="submit">
+                    Đăng xuất
+                </button>
+
+            </form>
+
+        </header>
+
+        <div class="content">
+
+            <!-- GIỚI THIỆU -->
+            <section class="hero">
+
+                <h1>Tổng quan hệ thống</h1>
+
+                <p>
+                    Xin chào, <%= admin.fullname %>!
+
+                    <br>
+
+                    Ocean Express – Kết nối mọi hành trình.
+                </p>
+
+            </section>
+
+            <!-- THỐNG KÊ MONGODB -->
+            <section class="stats-grid">
+
+                <% const cards = [
+
+                    [
+                        '🛣️',
+                        'Tuyến đường',
+                        stats.routes,
+                        '/admin/routes'
+                    ],
+
+                    [
+                        '📍',
+                        'Điểm đón',
+                        stats.stops,
+                        '/admin/stops'
+                    ],
+
+                    [
+                        '🚌',
+                        'Phương tiện',
+                        stats.vehicles,
+                        '/admin/vehicles'
+                    ],
+
+                    [
+                        '👤',
+                        'Tài xế',
+                        stats.drivers,
+                        '/admin/drivers'
+                    ],
+
+                    [
+                        '📅',
+                        'Chuyến xe',
+                        stats.trips,
+                        '/admin/trips'
+                    ],
+
+                    [
+                        '🎫',
+                        'Tổng số vé',
+                        stats.bookings,
+                        '/admin/bookings'
+                    ],
+
+                    [
+                        '👥',
+                        'Hành khách',
+                        stats.passengers,
+                        '/admin/passengers'
+                    ]
+
+                ]; %>
+
+                <% cards.forEach(card => { %>
+
+                    <a class="stat" href="<%= card[3] %>">
+
+                        <div class="stat-icon">
+                            <%= card[0] %>
+                        </div>
+
+                        <p>
+                            <%= card[1] %>
+                        </p>
+
+                        <h2>
+                            <%= card[2] %>
+                        </h2>
+
+                    </a>
+
+                <% }); %>
+
+            </section>
+
+            <!-- GIÁ TRỊ VÉ -->
+            <section class="revenue">
+
+                <div>
+                    GIÁ TRỊ VÉ CÒN HIỆU LỰC
+                </div>
+
+                <h2>
+                    <%= Number(stats.revenue || 0)
+                        .toLocaleString('vi-VN') %> đ
+                </h2>
+
+                <small>
+                    Không bao gồm vé đã hủy
+                </small>
+
+            </section>
+
+            <!-- DANH SÁCH VÉ GẦN ĐÂY -->
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        🎫 Đơn đặt vé gần đây
+                    </h2>
+
+                    <a
+                        href="/admin/bookings"
+                        class="view-all"
+                    >
+                        Xem tất cả →
+                    </a>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Mã vé</th>
+
+                                <th>Hành khách</th>
+
+                                <th>Tuyến đường</th>
+
+                                <th>Số ghế</th>
+
+                                <th>Tổng tiền</th>
+
+                                <th>Trạng thái</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% const labels = {
+
+                                confirmed: 'Đã đặt',
+
+                                boarded: 'Đã lên xe',
+
+                                completed: 'Hoàn thành',
+
+                                cancelled: 'Đã hủy'
+
+                            }; %>
+
+                            <% recentBookings.forEach(b => { %>
+
+                                <tr>
+
+                                    <td>
+                                        <%= b.bookingCode %>
+                                    </td>
+
+                                    <td>
+                                        <%= b.passenger?.fullname || '—' %>
+                                    </td>
+
+                                    <td>
+                                        <%= b.trip?.route?.name || '—' %>
+                                    </td>
+
+                                    <td>
+                                        <%= b.quantity %>
+                                    </td>
+
+                                    <td>
+
+                                        <%= Number(b.totalPrice || 0)
+                                            .toLocaleString('vi-VN') %> đ
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="badge <%= b.status %>">
+
+                                            <%= labels[b.status] || b.status %>
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                            <% if (recentBookings.length === 0) { %>
+
+                                <tr>
+
+                                    <td colspan="6" class="empty">
+
+                                        Chưa có đơn đặt vé
+
+                                    </td>
+
+                                </tr>
+
+                            <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer>
+
+            © 2026 OCEAN EXPRESS NHA TRANG |
+            Developed by Đỗ Trung Ngọc Bảo
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý tuyến đường | Ocean Express</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #082f49;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff20;
+            padding: 12px 16px;
+            border-radius: 8px;
+        }
+
+        main {
+            max-width: 1500px;
+            margin: auto;
+            padding: 28px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #075985,
+                #0284c7,
+                #38bdf8
+            );
+
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #e0f2fe;
+            margin: 0;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        #search {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #0284c7;
+            color: white;
+        }
+
+        .edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px #0759850a;
+        }
+
+        .panel h2 {
+            color: #075985;
+            margin-top: 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 7px 10px;
+            border-radius: 20px;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 7px 10px;
+            border-radius: 20px;
+        }
+
+        dialog {
+            border: none;
+            border-radius: 18px;
+            padding: 28px;
+            width: 600px;
+            max-width: 94%;
+            box-shadow: 0 20px 60px #082f4955;
+        }
+
+        dialog::backdrop {
+            background: #082f4977;
+        }
+
+        dialog h2 {
+            color: #075985;
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .field {
+            margin-bottom: 8px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        #message {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>🚌 OCEAN EXPRESS</h2>
+
+        <span>👤 <%= admin.fullname %></span>
+
+        <a href="/dashboard">
+            ← Tổng quan
+        </a>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h1>🛣️ Quản lý tuyến đường</h1>
+
+            <p>
+                Quản lý hành trình, khoảng cách,
+                thời gian và giá vé.
+            </p>
+        </section>
+
+        <div id="message"></div>
+
+        <div class="toolbar">
+
+            <input
+                id="search"
+                placeholder="Tìm mã tuyến, tên tuyến..."
+                oninput="renderRoutes()"
+            >
+
+            <button
+                class="secondary"
+                onclick="loadRoutes()"
+            >
+                ↻ Làm mới
+            </button>
+
+            <button
+                class="primary"
+                onclick="openCreate()"
+            >
+                + Thêm tuyến đường
+            </button>
+
+        </div>
+
+        <section class="panel">
+
+            <h2>
+                Danh sách tuyến đường
+                (<span id="count">0</span>)
+            </h2>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã tuyến</th>
+                            <th>Tên tuyến</th>
+                            <th>Điểm đi</th>
+                            <th>Điểm đến</th>
+                            <th>Khoảng cách</th>
+                            <th>Thời gian</th>
+                            <th>Giá vé</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="routeTable">
+                        <tr>
+                            <td colspan="9">
+                                Đang tải dữ liệu...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+        </section>
+
+    </main>
+
+    <dialog id="routeDialog">
+
+        <h2 id="formTitle">
+            Thêm tuyến đường
+        </h2>
+
+        <form id="routeForm">
+
+            <input type="hidden" id="routeId">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Mã tuyến</label>
+                    <input id="code" required>
+                </div>
+
+                <div class="field">
+                    <label>Tên tuyến</label>
+                    <input id="name" required>
+                </div>
+
+                <div class="field">
+                    <label>Điểm khởi hành</label>
+                    <input id="origin" required>
+                </div>
+
+                <div class="field">
+                    <label>Điểm đến</label>
+                    <input id="destination" required>
+                </div>
+
+                <div class="field">
+                    <label>Khoảng cách (km)</label>
+                    <input
+                        id="distance"
+                        type="number"
+                        min="0"
+                        step="0.1"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Thời gian (phút)</label>
+                    <input
+                        id="duration"
+                        type="number"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Giá vé (VNĐ)</label>
+                    <input
+                        id="price"
+                        type="number"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Trạng thái</label>
+
+                    <select id="active">
+                        <option value="true">
+                            Hoạt động
+                        </option>
+
+                        <option value="false">
+                            Ngừng hoạt động
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    onclick="routeDialog.close()"
+                >
+                    Hủy
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary"
+                    id="saveButton"
+                >
+                    Lưu tuyến đường
+                </button>
+
+            </div>
+
+        </form>
+    </dialog>
+
+    <footer>
+        © 2026 OCEAN EXPRESS NHA TRANG |
+        Đỗ Trung Ngọc Bảo
+    </footer>
+
+    <script>
+        const API = '/web-api/routes';
+
+        let routes = [];
+
+        const $ = id =>
+            document.getElementById(id);
+
+        const routeDialog = $('routeDialog');
+
+        // CHỐNG CHÈN HTML
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // THÔNG BÁO
+        function notify(message, success = true) {
+            const box = $('message');
+
+            box.style.display = 'block';
+            box.style.background =
+                success ? '#dcfce7' : '#fee2e2';
+
+            box.style.color =
+                success ? '#15803d' : '#b91c1c';
+
+            box.textContent = message;
+
+            clearTimeout(notify.timer);
+
+            notify.timer = setTimeout(() => {
+                box.style.display = 'none';
+            }, 5000);
+        }
+
+        // GỌI API
+        async function request(url, options = {}) {
+            const response = await fetch(url, {
+                ...options,
+
+                credentials: 'same-origin',
+
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Ocean-Web': '1'
+                }
+            });
+
+            if (response.redirected) {
+                window.location.href = '/login';
+                throw new Error('Phiên đăng nhập đã hết');
+            }
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || 'Có lỗi xảy ra'
+                );
+            }
+
+            return result;
+        }
+
+        // LẤY DANH SÁCH
+        async function loadRoutes() {
+            try {
+                const result = await request(API);
+
+                routes = result.data || [];
+
+                renderRoutes();
+
+            } catch (error) {
+                $('routeTable').innerHTML = `
+                    <tr>
+                        <td colspan="9">
+                            Không thể tải dữ liệu
+                        </td>
+                    </tr>
+                `;
+
+                notify(error.message, false);
+            }
+        }
+
+        // HIỂN THỊ VÀ TÌM KIẾM
+        function renderRoutes() {
+            const keyword =
+                $('search').value.trim().toLowerCase();
+
+            const filtered = routes.filter(r =>
+                [
+                    r.code,
+                    r.name,
+                    r.origin,
+                    r.destination
+                ].some(value =>
+                    String(value || '')
+                        .toLowerCase()
+                        .includes(keyword)
+                )
+            );
+
+            $('count').textContent = filtered.length;
+
+            if (!filtered.length) {
+                $('routeTable').innerHTML = `
+                    <tr>
+                        <td colspan="9">
+                            Không tìm thấy tuyến đường
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            $('routeTable').innerHTML =
+                filtered.map(r => `
+                    <tr>
+                        <td>
+                            <strong>
+                                ${escapeHtml(r.code)}
+                            </strong>
+                        </td>
+
+                        <td>${escapeHtml(r.name)}</td>
+
+                        <td>${escapeHtml(r.origin)}</td>
+
+                        <td>${escapeHtml(r.destination)}</td>
+
+                        <td>
+                            ${escapeHtml(r.distance)} km
+                        </td>
+
+                        <td>
+                            ${escapeHtml(r.duration)} phút
+                        </td>
+
+                        <td>
+                            ${Number(r.price).toLocaleString('vi-VN')} đ
+                        </td>
+
+                        <td>
+                            <span class="${r.active ? 'active' : 'inactive'}">
+                                ${r.active ? 'Hoạt động' : 'Ngừng hoạt động'}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                class="edit"
+                                data-action="edit"
+                                data-id="${escapeHtml(r._id)}"
+                            >
+                                Sửa
+                            </button>
+
+                            <button
+                                class="delete"
+                                data-action="delete"
+                                data-id="${escapeHtml(r._id)}"
+                            >
+                                Xóa
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        // XỬ LÝ NÚT SỬA VÀ XÓA
+        $('routeTable').addEventListener(
+            'click',
+            event => {
+                const button =
+                    event.target.closest('button[data-id]');
+
+                if (!button) return;
+
+                if (button.dataset.action === 'edit') {
+                    openEdit(button.dataset.id);
+                }
+
+                if (button.dataset.action === 'delete') {
+                    deleteRoute(button.dataset.id);
+                }
+            }
+        );
+
+        // FORM THÊM
+        function openCreate() {
+            $('routeForm').reset();
+
+            $('routeId').value = '';
+            $('formTitle').textContent =
+                'Thêm tuyến đường';
+
+            $('active').value = 'true';
+
+            routeDialog.showModal();
+        }
+
+        // FORM SỬA
+        function openEdit(id) {
+            const route = routes.find(
+                r => r._id === id
+            );
+
+            if (!route) return;
+
+            $('routeId').value = route._id;
+
+            $('formTitle').textContent =
+                'Cập nhật tuyến đường';
+
+            [
+                'code',
+                'name',
+                'origin',
+                'destination',
+                'distance',
+                'duration',
+                'price'
+            ].forEach(key => {
+                $(key).value = route[key];
+            });
+
+            $('active').value =
+                String(route.active);
+
+            routeDialog.showModal();
+        }
+
+        // THÊM HOẶC CẬP NHẬT
+        $('routeForm').addEventListener(
+            'submit',
+            async event => {
+                event.preventDefault();
+
+                const id = $('routeId').value;
+
+                const data = {
+                    code: $('code').value.trim(),
+                    name: $('name').value.trim(),
+                    origin: $('origin').value.trim(),
+                    destination: $('destination').value.trim(),
+                    distance: Number($('distance').value),
+                    duration: Number($('duration').value),
+                    price: Number($('price').value),
+                    active: $('active').value === 'true'
+                };
+
+                if (
+                    !data.code ||
+                    !data.name ||
+                    !data.origin ||
+                    !data.destination
+                ) {
+                    alert('Vui lòng nhập đầy đủ thông tin');
+                    return;
+                }
+
+                $('saveButton').disabled = true;
+
+                try {
+                    const result = await request(
+                        id ? `${API}/${id}` : API,
+                        {
+                            method: id ? 'PUT' : 'POST',
+                            body: JSON.stringify(data)
+                        }
+                    );
+
+                    routeDialog.close();
+
+                    notify(
+                        result.message ||
+                        'Lưu tuyến đường thành công'
+                    );
+
+                    await loadRoutes();
+
+                } catch (error) {
+                    alert(error.message);
+
+                } finally {
+                    $('saveButton').disabled = false;
+                }
+            }
+        );
+
+        // XÓA TUYẾN ĐƯỜNG
+        async function deleteRoute(id) {
+            if (!confirm('Bạn có chắc muốn xóa tuyến này?')) {
+                return;
+            }
+
+            try {
+                const result = await request(
+                    `${API}/${id}`,
+                    {
+                        method: 'DELETE'
+                    }
+                );
+
+                notify(
+                    result.message ||
+                    'Xóa tuyến đường thành công'
+                );
+
+                await loadRoutes();
+
+            } catch (error) {
+                notify(error.message, false);
+            }
+        }
+
+        loadRoutes();
+    </script>
+
+</body>
+</html>
