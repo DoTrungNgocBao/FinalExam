@@ -994,12 +994,21 @@ Hoặc trên Windows PowerShell:
 npm.cmd start
 ```
 
-## 18.5. Truy cập Localhost
+## 18.5. Truy cập hệ thống
 
-- Website: http://localhost:3000
-- API Health: http://localhost:3000/api/health
+### Website trực tuyến – Dành cho giảng viên
 
----
+- [🌐 Truy cập Website Ocean Express Nha Trang](https://ocean-express-nha-trang.onrender.com)
+- [⚙️ Kiểm tra RESTful API](https://ocean-express-nha-trang.onrender.com/api/health)
+
+Website được triển khai trên Render, có thể truy cập qua Internet mà không cần khởi động Backend trên máy tính cá nhân.
+
+### Website Localhost – Dành cho lập trình viên
+
+- Website: `http://localhost:3000`
+- API Health: `http://localhost:3000/api/health`
+
+Lưu ý: Địa chỉ Localhost chỉ hoạt động sau khi đã cài đặt, cấu hình và khởi động Backend bằng lệnh `npm start` hoặc `npm.cmd start`.
 
 # 19. HƯỚNG DẪN CÀI ĐẶT MOBILE
 
