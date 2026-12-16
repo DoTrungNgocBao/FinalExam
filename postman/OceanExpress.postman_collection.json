@@ -1,0 +1,163 @@
+@'
+const fs = require("fs");
+
+const path = "postman/OceanExpress.postman_collection.json";
+const collection = JSON.parse(fs.readFileSync(path, "utf8"));
+
+collection.info.name =
+  "OCEAN EXPRESS NHA TRANG - FINAL SUBMISSION";
+
+delete collection.info._collection_link;
+delete collection.info._exporter_id;
+
+const variables = {
+  baseUrl: "https://ocean-express-nha-trang.onrender.com",
+  adminEmail: "",
+  adminPassword: "",
+  adminToken: "",
+  passengerEmail: "",
+  passengerPassword: "",
+  passengerToken: "",
+  driverToken: "",
+  testRouteId: "",
+  bookingId: "",
+  otherBookingId: "6b2229bde6e287b7719f78c7",
+  tripId: "6b21e6233596ce2125d01aba",
+  stopId: "6b20b70618d80f226f22eb1e"
+};
+
+collection.variable = Object.entries(variables).map(
+  ([key, value]) => ({
+    key,
+    value,
+    type: "string"
+  })
+);
+
+function updateUrl(item, endpoint) {
+  item.request.url = {
+    raw: "{{baseUrl}}" + endpoint,
+    host: ["{{baseUrl}}"],
+    path: endpoint.split("/").filter(Boolean)
+  };
+}
+
+const expectedStatus = [
+  200, 200, 200, 200, 200,
+  200, 200, 201, 200, 200,
+  200, 200, 200, 201, 200,
+  200, 401, 403, 400, 400,
+  403
+];
+
+collection.item.forEach((item, index) => {
+  const request = item.request;
+
+  if (index === 0) {
+    updateUrl(item, "/api/auth/login");
+  }
+
+  if (index === 8 || index === 9) {
+    updateUrl(item, "/api/routes/{{testRouteId}}");
+  }
+
+  if (index === 14 || index === 15) {
+    updateUrl(item, "/api/bookings/{{bookingId}}");
+  }
+
+  if (index === 20) {
+    updateUrl(item, "/api/bookings/{{otherBookingId}}");
+  }
+
+  if ([0, 10, 16].includes(index)) {
+    request.auth = {
+      type: "noauth"
+    };
+  }
+
+  if (request.body && request.body.mode === "raw") {
+    request.header = request.header || [];
+
+    request.header = request.header.filter(
+      h => h.key.toLowerCase() !== "content-type"
+    );
+
+    request.header.push({
+      key: "Content-Type",
+      value: "application/json",
+      type: "text"
+    });
+  }
+
+  item.response = [];
+
+  item.event = item.event || [];
+
+  let test = item.event.find(
+    event => event.listen === "test"
+  );
+
+  if (!test) {
+    test = {
+      listen: "test",
+      script: {
+        type: "text/javascript",
+        exec: []
+      }
+    };
+
+    item.event.push(test);
+  }
+
+  if (!Array.isArray(test.script.exec)) {
+    test.script.exec = [];
+  }
+
+  if (![0, 7, 10, 13].includes(index)) {
+    test.script.exec = [
+      'pm.test("HTTP status is ' +
+      expectedStatus[index] +
+      '", function () {',
+
+      '    pm.response.to.have.status(' +
+      expectedStatus[index] +
+      ');',
+
+      '});',
+      '',
+      'pm.test("Response success is correct", function () {',
+      '    const data = pm.response.json();',
+
+      '    pm.expect(data.success).to.eql(' +
+      (expectedStatus[index] < 400) +
+      ');',
+
+      '});'
+    ];
+  }
+});
+
+collection.info.description =
+  "OCEAN EXPRESS NHA TRANG - FinalExam 2026\n" +
+  "Developed by Do Trung Ngoc Bao.\n" +
+  "21 requests for RESTful API testing.\n" +
+  "Enter demo account credentials before testing.\n" +
+  "Update tripId and stopId for an available future trip.\n" +
+  "Run Create Route before Update and Delete Route.\n" +
+  "Run Create Booking before Cancel and Get Booking Detail.\n" +
+  "Use a different demo passenger booking for ownership testing.";
+
+fs.writeFileSync(
+  path,
+  JSON.stringify(collection, null, 2),
+  "utf8"
+);
+
+console.log("====================================");
+console.log("OCEAN EXPRESS NHA TRANG");
+console.log("POSTMAN COLLECTION UPDATED");
+console.log("Requests:", collection.item.length);
+console.log("Variables:", collection.variable.length);
+console.log("Format: Postman Collection v2.1");
+console.log("====================================");
+'@ | node

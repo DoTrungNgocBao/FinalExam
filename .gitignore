@@ -1,4 +1,3 @@
-
 # Dependencies
 node_modules/
 
@@ -9,6 +8,7 @@ node_modules/
 
 # Expo
 .expo/
+.expo-shared/
 dist/
 web-build/
 expo-env.d.ts
@@ -16,17 +16,35 @@ expo-env.d.ts
 # Logs
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Build
+build/
+apk/
 *.apk
 *.aab
+
+# MongoDB Backup
+OceanBackup/
+dump/
+backup/
+*.bson
 
 # Security
 *.pem
 *.key
 *.jks
 *.p12
+*.keystore
 
 # Operating system
 .DS_Store
 Thumbs.db
+# Private maintenance scripts
+backend/scripts/migrateAtlas.js
+backend/scripts/resetDriverPassword.js
+
+# Installer files
+*.exe
+*.msi

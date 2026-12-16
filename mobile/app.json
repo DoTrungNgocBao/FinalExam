@@ -1,28 +1,20 @@
 {
   "expo": {
-    "name": "mobile",
+    "name": "OCEAN EXPRESS NHA TRANG",
     "slug": "mobile",
-    "version": "1.0.0",
+    "version": "1.0.1",
+    "owner": "dotrungngocbao",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/ocean-icon.png",
     "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+      "package": "com.dotrungngocbao.oceanexpress",
+      "icon": "./assets/ocean-icon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3f605e4f-0715-4a0a-94bd-a4257a1383d6"
       }
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
-    "plugins": [
-      "expo-secure-store",
-      "expo-status-bar"
-    ]
+    }
   }
 }

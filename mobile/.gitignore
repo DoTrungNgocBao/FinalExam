@@ -45,3 +45,10 @@ yarn-error.*
 # Build files
 *.apk
 *.aab
+# Private maintenance scripts
+backend/scripts/migrateAtlas.js
+backend/scripts/resetDriverPassword.js
+
+# Installer files
+*.exe
+*.msi
