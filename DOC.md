@@ -906,8 +906,88 @@ Bao gồm các nhóm:
 | Postman | [Collection JSON](./postman/OceanExpress.postman_collection.json) |
 
 ---
+---
 
-## 25. KẾT LUẬN
+# 25. API CONTRACT – ĐẶC TẢ GIAO TIẾP API
+
+## 25.1. Thông tin chung
+
+- Base URL: https://ocean-express-nha-trang.onrender.com
+- Định dạng trao đổi: JSON.
+- Giao thức triển khai: HTTPS.
+- Xác thực: JWT Bearer Token.
+- Content-Type: application/json.
+
+## 25.2. Đặc tả các API đã kiểm thử
+
+| Method | Endpoint | Quyền truy cập | Tham số hoặc Request Body | HTTP thành công |
+|---|---|---|---|---|
+| POST | /api/auth/login | Public | email, password | 200 |
+| GET | /api/routes | Đã đăng nhập | Bộ lọc theo hỗ trợ của API | 200 |
+| GET | /api/stops | Đã đăng nhập | Bộ lọc điểm đón | 200 |
+| GET | /api/vehicles | Admin | Không bắt buộc | 200 |
+| GET | /api/drivers | Admin | Không bắt buộc | 200 |
+| GET | /api/trips | Đã đăng nhập | route, status | 200 |
+| GET | /api/bookings | Đã đăng nhập | status, bookingCode | 200 |
+| POST | /api/routes | Admin | code, name, origin, destination, distance, duration, price, active | 201 |
+| PUT | /api/routes/:id | Admin | ID tuyến và thông tin cập nhật | 200 |
+| DELETE | /api/routes/:id | Admin | ID tuyến xe | 200 |
+| GET | /api/auth/profile | Đã đăng nhập | JWT Token | 200 |
+| PUT | /api/auth/profile | Đã đăng nhập | fullname, phone | 200 |
+| POST | /api/bookings | Passenger | trip, pickupStop, quantity, note | 201 |
+| DELETE | /api/bookings/:id | Theo quyền sở hữu | ID vé | 200 |
+| GET | /api/bookings/:id | Theo quyền truy cập vé | ID vé | 200 |
+
+## 25.3. Đặc tả dữ liệu phản hồi
+
+- Login: Trả success, message, token và thông tin user.
+- Get Routes: Trả danh sách tuyến xe.
+- Get Stops: Trả danh sách điểm đón.
+- Get Vehicles: Trả danh sách phương tiện.
+- Get Drivers: Trả danh sách tài xế.
+- Get Trips: Trả danh sách chuyến xe và thông tin liên quan.
+- Get Bookings: Trả danh sách vé theo quyền truy cập.
+- Create Route: Trả thông tin tuyến vừa tạo.
+- Update Route: Trả thông tin tuyến sau khi cập nhật.
+- Delete Route: Trả kết quả xóa tuyến.
+- Get Profile: Trả thông tin hồ sơ người dùng.
+- Update Profile: Trả hồ sơ đã cập nhật.
+- Create Booking: Trả mã vé, chuyến xe, điểm đón, số ghế, tổng tiền và trạng thái.
+- Cancel Booking: Trả thông tin vé với trạng thái cancelled.
+- Get Booking Detail: Trả thông tin chi tiết vé và dữ liệu liên quan.
+
+## 25.4. Các mã lỗi
+
+| HTTP Status | Trường hợp |
+|---|---|
+| 400 Bad Request | Dữ liệu đầu vào hoặc ID không hợp lệ |
+| 401 Unauthorized | Chưa đăng nhập hoặc Token không hợp lệ |
+| 403 Forbidden | Không có quyền thực hiện hoặc truy cập dữ liệu |
+| 404 Not Found | Không tìm thấy tài nguyên |
+| 500 Internal Server Error | Lỗi xử lý phía máy chủ |
+
+## 25.5. Quy tắc nghiệp vụ
+
+- Mật khẩu được kiểm tra bằng bcryptjs.
+- API yêu cầu đăng nhập phải xác thực JWT.
+- Người dùng chỉ được thực hiện chức năng phù hợp với vai trò.
+- Hành khách không được truy cập vé của hành khách khác.
+- Số lượng ghế đặt phải hợp lệ và không vượt quá số ghế còn trống.
+- Điểm đón phải phù hợp với tuyến xe.
+- Vé chỉ được hủy hoặc cập nhật khi đáp ứng điều kiện nghiệp vụ.
+- Tổng tiền được tính ở phía Backend.
+
+## 25.6. Kiểm thử
+
+Chi tiết Request Body, Authorization và Scripts kiểm thử được cung cấp trong:
+
+[OceanExpress.postman_collection.json](./postman/OceanExpress.postman_collection.json)
+
+Collection gồm 21 Request phục vụ kiểm thử nghiệp vụ, xác thực, phân quyền và xử lý lỗi.
+
+---
+
+## 26. KẾT LUẬN
 
 Ocean Express Nha Trang là hệ thống quản lý vận tải hành khách tích hợp Backend, Website, Mobile và cơ sở dữ liệu MongoDB.
 
