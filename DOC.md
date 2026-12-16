@@ -1,0 +1,926 @@
+# 🚌 OCEAN EXPRESS NHA TRANG
+
+# TÀI LIỆU PHÂN TÍCH, THIẾT KẾ VÀ TRIỂN KHAI HỆ THỐNG
+
+---
+
+## 1. THÔNG TIN DỰ ÁN
+
+| Nội dung | Thông tin |
+|---|---|
+| Sinh viên | Đỗ Trung Ngọc Bảo |
+| Mã sinh viên | CD-CNTT18A05 |
+| Lớp | CD-CNTT18A |
+| Đề tài | OCEAN EXPRESS NHA TRANG |
+| Loại dự án | FinalExam |
+| Công nghệ | NodeJS và React Native |
+| Năm thực hiện | 2026 |
+
+---
+
+## 2. PHÂN TÍCH BÀI TOÁN
+
+### 2.1. Đặt vấn đề
+
+Việc quản lý vận tải hành khách bằng phương pháp thủ công có thể gây khó khăn trong quá trình quản lý lịch trình, phương tiện, tài xế, số lượng ghế và thông tin đặt vé.
+
+Ocean Express Nha Trang được xây dựng nhằm hỗ trợ số hóa các nghiệp vụ quản lý vận tải và đặt vé trực tuyến.
+
+### 2.2. Mục tiêu
+
+- Quản lý dữ liệu vận tải tập trung.
+- Hỗ trợ hành khách đặt vé trực tuyến.
+- Quản lý lịch trình và số lượng ghế.
+- Hỗ trợ tài xế theo dõi chuyến xe.
+- Xây dựng Website quản trị.
+- Xây dựng ứng dụng Mobile.
+- Bảo vệ dữ liệu bằng xác thực và phân quyền.
+- Đồng bộ dữ liệu giữa các thành phần.
+
+### 2.3. Phạm vi hệ thống
+
+Hệ thống bao gồm:
+
+- Website quản trị.
+- RESTful API.
+- Ứng dụng Mobile hành khách.
+- Ứng dụng Mobile tài xế.
+- Cơ sở dữ liệu MongoDB Atlas.
+
+---
+
+## 3. PHÂN TÍCH YÊU CẦU CHỨC NĂNG
+
+### 3.1. Quản trị viên
+
+| Mã | Chức năng |
+|---|---|
+| AD01 | Đăng nhập |
+| AD02 | Xem Dashboard |
+| AD03 | Quản lý tuyến xe |
+| AD04 | Quản lý điểm đón |
+| AD05 | Quản lý phương tiện |
+| AD06 | Quản lý tài xế |
+| AD07 | Quản lý chuyến xe |
+| AD08 | Quản lý hành khách |
+| AD09 | Quản lý vé |
+
+### 3.2. Hành khách
+
+| Mã | Chức năng |
+|---|---|
+| PA01 | Đăng ký |
+| PA02 | Đăng nhập |
+| PA03 | Xem danh sách chuyến xe |
+| PA04 | Xem thông tin chuyến xe |
+| PA05 | Chọn điểm đón |
+| PA06 | Đặt vé |
+| PA07 | Xem danh sách vé cá nhân |
+| PA08 | Xem chi tiết vé |
+| PA09 | Hủy vé |
+| PA10 | Cập nhật hồ sơ |
+| PA11 | Đăng xuất |
+
+### 3.3. Tài xế
+
+| Mã | Chức năng |
+|---|---|
+| DR01 | Đăng nhập |
+| DR02 | Xem chuyến xe được phân công |
+| DR03 | Xem danh sách hành khách |
+| DR04 | Xác nhận hành khách lên xe |
+| DR05 | Cập nhật trạng thái chuyến |
+| DR06 | Hoàn thành chuyến xe |
+| DR07 | Đăng xuất |
+
+---
+
+## 4. YÊU CẦU PHI CHỨC NĂNG
+
+- Giao diện dễ sử dụng.
+- Website có khả năng thích ứng với kích thước màn hình.
+- API trao đổi dữ liệu bằng JSON.
+- Dữ liệu được lưu trữ tập trung.
+- Mật khẩu được băm trước khi lưu.
+- Phân quyền dựa trên vai trò.
+- Kiểm tra dữ liệu đầu vào.
+- Xử lý lỗi rõ ràng.
+- Kết nối API bằng HTTPS khi triển khai.
+- Mã nguồn được tổ chức để thuận tiện bảo trì.
+- Ứng dụng có khả năng xử lý trạng thái mất kết nối mạng.
+
+---
+
+## 5. KIẾN TRÚC TỔNG THỂ
+
+```mermaid
+flowchart TD
+    A[Admin Website] --> B[Express Backend]
+    C[Passenger Mobile] -->|HTTPS| B
+    D[Driver Mobile] -->|HTTPS| B
+    E[Postman] -->|HTTPS| B
+    B --> F[Routes]
+    F --> G[Authentication and Authorization]
+    G --> H[Controllers]
+    H --> I[Mongoose Models]
+    I --> J[(MongoDB Atlas)]
+    H --> K[EJS Views]
+    K --> A
+```
+
+### 5.1. Client
+
+Website và ứng dụng Mobile là các thành phần tương tác với người dùng.
+
+### 5.2. Server
+
+NodeJS và ExpressJS chịu trách nhiệm:
+
+- Tiếp nhận yêu cầu.
+- Xác thực.
+- Phân quyền.
+- Kiểm tra dữ liệu.
+- Xử lý nghiệp vụ.
+- Truy vấn cơ sở dữ liệu.
+- Trả kết quả.
+
+### 5.3. Database
+
+MongoDB Atlas lưu trữ dữ liệu hệ thống và hỗ trợ truy cập tập trung từ Backend.
+
+---
+
+## 6. MÔ HÌNH MVC
+
+### Model
+
+Định nghĩa cấu trúc Collection, kiểu dữ liệu và tham chiếu giữa các thực thể.
+
+### View
+
+Sử dụng EJS để hiển thị giao diện Website quản trị.
+
+### Controller
+
+Xử lý yêu cầu HTTP và các nghiệp vụ của hệ thống.
+
+### Route
+
+Định nghĩa Endpoint, HTTP Method và Controller tương ứng.
+
+### Middleware
+
+Kiểm tra Token, vai trò và điều kiện truy cập trước khi thực hiện nghiệp vụ.
+
+### Luồng xử lý
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant R as Route
+    participant M as Middleware
+    participant CT as Controller
+    participant DB as MongoDB
+
+    C->>R: HTTP Request
+    R->>M: Kiểm tra quyền truy cập
+    M->>CT: Yêu cầu hợp lệ
+    CT->>DB: Truy vấn dữ liệu
+    DB-->>CT: Kết quả
+    CT-->>C: HTTP Response
+```
+
+---
+
+## 7. THIẾT KẾ CƠ SỞ DỮ LIỆU
+
+Tên cơ sở dữ liệu: oceanexpress.
+
+### 7.1. Collection users
+
+| Field | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| _id | ObjectId | Khóa định danh |
+| fullname | String | Họ tên |
+| email | String | Email |
+| phone | String | Số điện thoại |
+| password | String | Mật khẩu đã băm |
+| role | String | Vai trò |
+| active | Boolean | Trạng thái tài khoản |
+
+Vai trò gồm admin, passenger và driver.
+
+### 7.2. Collection routes
+
+| Field | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| _id | ObjectId | ID tuyến |
+| code | String | Mã tuyến |
+| name | String | Tên tuyến |
+| origin | String | Điểm xuất phát |
+| destination | String | Điểm đến |
+| distance | Number | Khoảng cách |
+| duration | Number | Thời gian dự kiến |
+| price | Number | Giá vé |
+| active | Boolean | Trạng thái hoạt động |
+
+### 7.3. Collection stops
+
+| Field | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| _id | ObjectId | ID điểm đón |
+| route | ObjectId | Tham chiếu tuyến xe |
+| name | String | Tên điểm đón |
+| address | String | Địa chỉ |
+| offsetMinutes | Number | Thời gian chênh lệch |
+
+### 7.4. Collection vehicles
+
+| Field | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| _id | ObjectId | ID phương tiện |
+| name | String | Tên phương tiện |
+| plateNumber | String | Biển số |
+| capacity | Number | Sức chứa |
+
+### 7.5. Collection trips
+
+| Field | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| _id | ObjectId | ID chuyến |
+| route | ObjectId | Tham chiếu tuyến |
+| vehicle | ObjectId | Tham chiếu phương tiện |
+| driver | ObjectId | Tham chiếu tài xế |
+| departureTime | Date | Thời gian khởi hành |
+| arrivalTime | Date | Thời gian đến |
+| capacity | Number | Tổng số ghế |
+| bookedSeats | Number | Số ghế đã đặt |
+| price | Number | Giá vé |
+| status | String | Trạng thái |
+
+### 7.6. Collection bookings
+
+| Field | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| _id | ObjectId | ID vé |
+| bookingCode | String | Mã vé |
+| passenger | ObjectId | Hành khách |
+| trip | ObjectId | Chuyến xe |
+| pickupStop | ObjectId | Điểm đón |
+| quantity | Number | Số lượng ghế |
+| totalPrice | Number | Tổng tiền |
+| status | String | Trạng thái vé |
+| note | String | Ghi chú |
+| boardedAt | Date | Thời điểm lên xe |
+| createdAt | Date | Thời điểm tạo |
+| updatedAt | Date | Thời điểm cập nhật |
+
+---
+
+## 8. SƠ ĐỒ ERD
+
+```mermaid
+erDiagram
+    USERS ||--o{ BOOKINGS : places
+    USERS ||--o{ TRIPS : drives
+    ROUTES ||--o{ STOPS : contains
+    ROUTES ||--o{ TRIPS : schedules
+    VEHICLES ||--o{ TRIPS : assigned
+    TRIPS ||--o{ BOOKINGS : receives
+    STOPS ||--o{ BOOKINGS : pickup
+```
+
+### Quan hệ dữ liệu
+
+- Một hành khách có nhiều vé.
+- Một tài xế có thể được phân công nhiều chuyến.
+- Một tuyến có nhiều điểm đón.
+- Một tuyến có nhiều chuyến xe.
+- Một phương tiện có thể phục vụ nhiều chuyến.
+- Một chuyến xe có nhiều vé.
+- Một điểm đón có thể được chọn trong nhiều vé.
+
+---
+
+## 9. THIẾT KẾ RESTFUL API
+
+Base URL:
+
+https://ocean-express-nha-trang.onrender.com
+
+API Base URL:
+
+https://ocean-express-nha-trang.onrender.com/api
+
+### 9.1. Authentication
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| POST | /api/auth/register | Đăng ký |
+| POST | /api/auth/login | Đăng nhập |
+| GET | /api/auth/profile | Xem hồ sơ |
+| PUT | /api/auth/profile | Cập nhật hồ sơ |
+
+### 9.2. Routes
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| GET | /api/routes | Danh sách tuyến |
+| POST | /api/routes | Thêm tuyến |
+| PUT | /api/routes/:id | Cập nhật tuyến |
+| DELETE | /api/routes/:id | Xóa tuyến |
+
+### 9.3. Stops
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| GET | /api/stops | Danh sách điểm đón |
+| POST | /api/stops | Thêm điểm đón |
+| PUT | /api/stops/:id | Cập nhật điểm đón |
+| DELETE | /api/stops/:id | Xóa điểm đón |
+
+### 9.4. Vehicles
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| GET | /api/vehicles | Danh sách phương tiện |
+| POST | /api/vehicles | Thêm phương tiện |
+| PUT | /api/vehicles/:id | Cập nhật phương tiện |
+| DELETE | /api/vehicles/:id | Xóa phương tiện |
+
+### 9.5. Drivers
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| GET | /api/drivers | Danh sách tài xế |
+| POST | /api/drivers | Thêm tài xế |
+| PUT | /api/drivers/:id | Cập nhật tài xế |
+| DELETE | /api/drivers/:id | Xóa tài xế theo điều kiện nghiệp vụ |
+
+### 9.6. Trips
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| GET | /api/trips | Danh sách chuyến |
+| POST | /api/trips | Thêm chuyến |
+| PUT | /api/trips/:id | Cập nhật chuyến |
+| DELETE | /api/trips/:id | Xóa chuyến |
+| PUT | /api/trips/:id/status | Cập nhật trạng thái |
+
+### 9.7. Bookings
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| GET | /api/bookings | Danh sách vé |
+| GET | /api/bookings/:id | Chi tiết vé |
+| POST | /api/bookings | Đặt vé |
+| PUT | /api/bookings/:id | Cập nhật thông tin vé |
+| DELETE | /api/bookings/:id | Hủy vé |
+| PUT | /api/bookings/:id/board | Xác nhận lên xe |
+| PUT | /api/bookings/:id/complete | Hoàn thành vé |
+
+### 9.8. Health Check
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| GET | /api/health | Kiểm tra trạng thái Backend |
+
+Các API đã được xác nhận thông qua Postman được liệt kê tại mục 15. Các API bổ sung cần đối chiếu với Routes và Controllers của phiên bản mã nguồn nộp bài.
+
+---
+
+## 10. MẪU REQUEST VÀ RESPONSE
+
+### 10.1. Đăng nhập
+
+POST /api/auth/login
+
+Request:
+
+```json
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+```
+
+Response minh họa:
+
+```json
+{
+  "success": true,
+  "message": "Đăng nhập thành công",
+  "token": "JWT_TOKEN",
+  "user": {
+    "role": "admin"
+  }
+}
+```
+
+### 10.2. Tạo tuyến xe
+
+POST /api/routes
+
+Authorization: Bearer adminToken.
+
+```json
+{
+  "code": "TEST01",
+  "name": "Tuyến kiểm thử",
+  "origin": "Nha Trang",
+  "destination": "Cam Lâm",
+  "distance": 30,
+  "duration": 45,
+  "price": 60000,
+  "active": true
+}
+```
+
+HTTP 201 khi tạo thành công.
+
+### 10.3. Đặt vé
+
+POST /api/bookings
+
+Authorization: Bearer passengerToken.
+
+```json
+{
+  "trip": "{{tripId}}",
+  "pickupStop": "{{stopId}}",
+  "quantity": 1,
+  "note": "Dat ve kiem thu Postman"
+}
+```
+
+Response minh họa rút gọn:
+
+```json
+{
+  "success": true,
+  "message": "Đặt vé thành công",
+  "data": {
+    "quantity": 1,
+    "totalPrice": 70000,
+    "status": "confirmed"
+  }
+}
+```
+
+### 10.4. Hủy vé
+
+DELETE /api/bookings/:id
+
+Response minh họa rút gọn:
+
+```json
+{
+  "success": true,
+  "message": "Hủy vé thành công",
+  "data": {
+    "status": "cancelled"
+  }
+}
+```
+
+### 10.5. Cập nhật hồ sơ
+
+PUT /api/auth/profile
+
+```json
+{
+  "fullname": "Đỗ Trung Ngọc Bảo - Demo"
+}
+```
+
+---
+
+## 11. XÁC THỰC VÀ PHÂN QUYỀN
+
+### 11.1. Authentication
+
+- Người dùng cung cấp Email và mật khẩu.
+- Backend tìm tài khoản.
+- bcryptjs kiểm tra mật khẩu.
+- Backend kiểm tra trạng thái tài khoản.
+- JWT được tạo khi đăng nhập hợp lệ.
+- Client sử dụng Token cho API yêu cầu xác thực.
+
+### 11.2. Authorization
+
+| Chức năng | Admin | Passenger | Driver |
+|---|---|---|---|
+| Quản lý tuyến xe | Có | Không | Không |
+| Quản lý phương tiện | Có | Không | Không |
+| Quản lý tài xế | Có | Không | Không |
+| Xem chuyến xe | Toàn hệ thống | Chuyến phù hợp | Chuyến được phân công |
+| Đặt vé | Không phải vai trò chính | Có | Không |
+| Xem vé | Toàn hệ thống | Vé cá nhân | Vé thuộc chuyến được phân công |
+| Xác nhận lên xe | Theo quyền | Không | Theo chuyến |
+| Quản lý trạng thái chuyến | Có | Không | Theo chuyến |
+
+### 11.3. Kiểm tra quyền sở hữu
+
+Ngoài kiểm tra vai trò, hệ thống phải kiểm tra người dùng có quyền đối với tài nguyên đang truy cập hay không.
+
+Hành khách không được xem vé thuộc tài khoản hành khách khác.
+
+---
+
+## 12. QUY TRÌNH NGHIỆP VỤ
+
+### 12.1. Đặt vé
+
+```mermaid
+flowchart TD
+    A[Đăng nhập] --> B[Chọn chuyến xe]
+    B --> C[Chọn điểm đón]
+    C --> D[Nhập số lượng ghế]
+    D --> E{Dữ liệu hợp lệ}
+    E -->|Không| F[Trả lỗi]
+    E -->|Có| G{Đủ số ghế}
+    G -->|Không| F
+    G -->|Có| H[Tính tổng tiền]
+    H --> I[Tạo Booking]
+    I --> J[Cập nhật bookedSeats]
+    J --> K[Trả kết quả]
+```
+
+Tổng tiền = Số lượng ghế × Giá vé chuyến.
+
+Số ghế còn trống = capacity − bookedSeats.
+
+### 12.2. Hủy vé
+
+- Kiểm tra Token.
+- Kiểm tra quyền sở hữu vé.
+- Kiểm tra trạng thái và thời gian chuyến.
+- Chuyển vé sang cancelled nếu hợp lệ.
+- Giảm số ghế đã đặt tương ứng.
+- Trả kết quả cho người dùng.
+
+### 12.3. Tài xế quản lý chuyến
+
+- Đăng nhập tài khoản Driver.
+- Xem chuyến được phân công.
+- Kiểm tra danh sách hành khách.
+- Xác nhận hành khách lên xe.
+- Cập nhật trạng thái chuyến.
+- Hoàn thành chuyến theo điều kiện nghiệp vụ.
+
+---
+
+## 13. SƠ ĐỒ TRẠNG THÁI
+
+### 13.1. Trạng thái chuyến xe
+
+```mermaid
+stateDiagram-v2
+    [*] --> scheduled
+    scheduled --> departed
+    departed --> completed
+    scheduled --> cancelled
+    completed --> [*]
+    cancelled --> [*]
+```
+
+### 13.2. Trạng thái vé
+
+```mermaid
+stateDiagram-v2
+    [*] --> confirmed
+    confirmed --> boarded
+    boarded --> completed
+    confirmed --> cancelled
+    completed --> [*]
+    cancelled --> [*]
+```
+
+Các chuyển đổi trạng thái được kiểm tra dựa trên vai trò và điều kiện nghiệp vụ.
+
+---
+
+## 14. XỬ LÝ LỖI
+
+| HTTP Code | Ý nghĩa |
+|---|---|
+| 200 | Thành công |
+| 201 | Tạo dữ liệu thành công |
+| 400 | Dữ liệu không hợp lệ |
+| 401 | Chưa xác thực |
+| 403 | Không có quyền |
+| 404 | Không tìm thấy |
+| 500 | Lỗi máy chủ |
+
+Ví dụ kết quả thực tế khi không có Token:
+
+```json
+{
+  "success": false,
+  "message": "Vui lòng đăng nhập"
+}
+```
+
+Ví dụ khi không có quyền quản lý:
+
+```json
+{
+  "success": false,
+  "message": "Bạn không có quyền thực hiện chức năng này"
+}
+```
+
+Ví dụ khi hành khách truy cập vé của tài khoản khác:
+
+```json
+{
+  "success": false,
+  "message": "Bạn không có quyền xem vé này"
+}
+```
+
+---
+
+## 15. KIỂM THỬ POSTMAN
+
+Postman Collection gồm 21 Request, trong đó có 15 cặp HTTP Method và Endpoint nghiệp vụ khác nhau đã được xác nhận thành công.
+
+| STT | Request | HTTP | Kết quả |
+|---|---|---|---|
+| 01 | Login Admin | 200 | PASS |
+| 02 | Get Routes | 200 | PASS |
+| 03 | Get Stops | 200 | PASS |
+| 04 | Get Vehicles | 200 | PASS |
+| 05 | Get Drivers | 200 | PASS |
+| 06 | Get Trips | 200 | PASS |
+| 07 | Get Bookings | 200 | PASS |
+| 08 | Create Route | 201 | PASS |
+| 09 | Update Route | 200 | PASS |
+| 10 | Delete Route | 200 | PASS |
+| 11 | Login Passenger | 200 | PASS |
+| 12 | Get Profile | 200 | PASS |
+| 13 | Update Profile | 200 | PASS |
+| 14 | Create Booking | 201 | PASS |
+| 15 | Cancel Booking | 200 | PASS |
+| 16 | Get Booking Detail | 200 | PASS |
+| 17 | Unauthorized Access | 401 | PASS |
+| 18 | Forbidden Access | 403 | PASS |
+| 19 | Invalid ID | 400 | PASS |
+| 20 | Invalid Input | 400 dự kiến | Chờ đối chiếu |
+| 21 | Booking Ownership | 403 | PASS |
+
+### 15.1. Kiểm thử quyền sở hữu vé
+
+Điều kiện:
+
+- Tồn tại hai tài khoản hành khách thử nghiệm.
+- Hành khách thứ hai đã tạo vé thành công.
+- Hành khách thứ nhất có Token hợp lệ.
+
+Thực hiện:
+
+- Sử dụng Token của hành khách thứ nhất.
+- Gửi yêu cầu GET chi tiết vé của hành khách thứ hai.
+
+Kết quả thực tế:
+
+- HTTP 403 Forbidden.
+- success: false.
+- Không trả thông tin chi tiết vé.
+
+Kết luận: Đạt.
+
+### 15.2. Kiểm thử hủy vé
+
+- Vé được tạo thành công với trạng thái confirmed.
+- Hủy vé bằng API DELETE.
+- Backend trả HTTP 200.
+- Trạng thái vé chuyển thành cancelled.
+- Số ghế đã đặt được cập nhật.
+- GET chi tiết vé xác nhận kết quả.
+
+Kết luận: Đạt.
+
+### 15.3. Collection Variables
+
+- baseUrl
+- adminEmail
+- adminPassword
+- adminToken
+- passengerEmail
+- passengerPassword
+- passengerToken
+- driverToken
+- testRouteId
+- bookingId
+- otherBookingId
+- tripId
+- stopId
+
+Sử dụng Scripts After response để lưu Token và ID của dữ liệu kiểm thử.
+
+### 15.4. File Postman
+
+[OceanExpress.postman_collection.json](./postman/OceanExpress.postman_collection.json)
+
+Thông tin đăng nhập kiểm thử được cung cấp riêng cho giảng viên.
+
+---
+
+## 16. KIỂM THỬ TÍCH HỢP
+
+| Trường hợp | Kết quả hoặc nội dung cần kiểm tra |
+|---|---|
+| Backend kết nối MongoDB | Đã kết nối thành công |
+| Mobile đặt vé | Đã tạo vé thành công |
+| Admin API đọc vé từ Mobile | Đã nhận dữ liệu vé mới |
+| Cập nhật số ghế | Đã xác nhận qua API |
+| Hủy vé | Đã xác nhận |
+| Tạo chuyến từ Website, đọc từ Mobile | Đối chiếu hình ảnh kiểm thử |
+| Mobile cập nhật, Website hiển thị | Đối chiếu hình ảnh kiểm thử |
+| Mất kết nối mạng | Đối chiếu hình ảnh kiểm thử |
+| GPS và quyền vị trí | Đối chiếu hình ảnh kiểm thử |
+| Cài đặt APK | Đã thực hiện trên Android |
+
+---
+
+## 17. THIẾT KẾ MOBILE
+
+Ứng dụng sử dụng React Native và Expo.
+
+Các nhóm màn hình:
+
+- Đăng nhập.
+- Đăng ký.
+- Trang chủ hành khách.
+- Danh sách chuyến xe.
+- Chi tiết và đặt vé.
+- Vé cá nhân.
+- Chi tiết vé.
+- Hồ sơ cá nhân.
+- Trang chủ tài xế.
+- Chuyến xe được phân công.
+- Danh sách hành khách.
+
+Kỹ thuật sử dụng:
+
+- Component.
+- Props.
+- State.
+- React Hooks.
+- Gọi RESTful API.
+- Xử lý trạng thái tải.
+- Xử lý lỗi.
+- Theo dõi trạng thái kết nối mạng.
+- Sử dụng tính năng vị trí thiết bị.
+
+---
+
+## 18. TRIỂN KHAI BACKEND
+
+Backend được triển khai trên Render.
+
+Website:
+
+https://ocean-express-nha-trang.onrender.com
+
+Health Check:
+
+https://ocean-express-nha-trang.onrender.com/api/health
+
+Biến môi trường:
+
+- PORT
+- MONGO_URI
+- JWT_SECRET
+- JWT_EXPIRES_IN
+- NODE_ENV
+
+Các giá trị bí mật chỉ được cấu hình trong môi trường chạy ứng dụng.
+
+---
+
+## 19. TRIỂN KHAI MOBILE VÀ APK
+
+- Công nghệ: React Native và Expo.
+- Công cụ đóng gói: EAS Build.
+- Nền tảng: Android.
+- Phiên bản: 1.0.1.
+- Logo: Ocean Express.
+
+Lệnh đóng gói:
+
+```bash
+eas build --platform android --profile preview
+```
+
+Đường dẫn APK:
+
+https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9
+
+---
+
+## 20. BẢO MẬT HỆ THỐNG
+
+- Băm mật khẩu bằng bcryptjs.
+- Sử dụng JWT.
+- Middleware xác thực.
+- Middleware phân quyền.
+- Kiểm tra quyền sở hữu dữ liệu.
+- Kiểm tra dữ liệu đầu vào.
+- Kiểm tra ID.
+- Sử dụng HTTPS.
+- Quản lý bí mật bằng biến môi trường.
+- Không công khai thông tin kết nối cơ sở dữ liệu.
+- Không công khai mật khẩu và Token.
+- Không đưa file sao lưu cơ sở dữ liệu lên GitHub.
+
+---
+
+## 21. HƯỚNG DẪN BẢO TRÌ
+
+- Kiểm tra Render khi Website không phản hồi.
+- Kiểm tra MongoDB Atlas khi Backend không kết nối được.
+- Kiểm tra API Base URL khi Mobile không tải được dữ liệu.
+- Đăng nhập lại khi Token hết hạn.
+- Chọn chuyến xe còn hiệu lực khi kiểm thử đặt vé.
+- Kiểm tra số ghế và trạng thái chuyến.
+- Cập nhật các biến Postman khi thay đổi dữ liệu kiểm thử.
+- Sao lưu cơ sở dữ liệu ở nơi riêng tư, không công khai.
+
+---
+
+## 22. HÌNH ẢNH MINH CHỨNG
+
+Các hình ảnh được lưu trong thư mục:
+
+[📁 screenshots](./screenshots)
+
+Bao gồm các nhóm:
+
+- Backend và MongoDB.
+- Website quản trị.
+- Mobile Passenger.
+- Mobile Driver.
+- Postman.
+- Kiểm thử bảo mật.
+- GPS và kết nối mạng.
+- Render Deployment.
+- EAS Build.
+- Cài đặt APK.
+
+---
+
+## 23. HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN
+
+### Hạn chế
+
+- Chưa tích hợp thanh toán trực tuyến thực tế.
+- Chưa có hệ thống thông báo chuyến xe hoàn chỉnh.
+- Cần mở rộng kiểm thử tự động.
+- Cần kiểm thử tình huống nhiều người đặt ghế đồng thời.
+- Chưa phát hành trên kho ứng dụng chính thức.
+
+### Hướng phát triển
+
+- Thanh toán trực tuyến.
+- Vé điện tử bằng QR Code.
+- Theo dõi phương tiện theo thời gian thực.
+- Tích hợp bản đồ.
+- Thông báo chuyến xe.
+- Báo cáo doanh thu.
+- Đánh giá chất lượng dịch vụ.
+- Phát triển phiên bản iOS.
+
+---
+
+## 24. LIÊN KẾT DỰ ÁN
+
+| Thành phần | Liên kết |
+|---|---|
+| GitHub | https://github.com/DoTrungNgocBao/FinalExam |
+| Website | https://ocean-express-nha-trang.onrender.com |
+| Health Check | https://ocean-express-nha-trang.onrender.com/api/health |
+| APK | https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9 |
+| README | [README.md](./README.md) |
+| Postman | [Collection JSON](./postman/OceanExpress.postman_collection.json) |
+
+---
+
+## 25. KẾT LUẬN
+
+Ocean Express Nha Trang là hệ thống quản lý vận tải hành khách tích hợp Backend, Website, Mobile và cơ sở dữ liệu MongoDB.
+
+Dự án vận dụng mô hình MVC, RESTful API, JWT, phân quyền người dùng, quản lý dữ liệu và các kỹ thuật phát triển ứng dụng React Native.
+
+Quá trình triển khai và kiểm thử giúp sinh viên củng cố kiến thức lập trình Full-stack, thiết kế cơ sở dữ liệu, bảo mật ứng dụng và triển khai sản phẩm trên môi trường Internet.
+
+---
+
+**Developed by Đỗ Trung Ngọc Bảo**
+
+**OCEAN EXPRESS NHA TRANG**
+
+**FINAL EXAM 2026**
+
+🌊 Kết nối hành trình – Nâng tầm trải nghiệm.
