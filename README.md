@@ -1399,3 +1399,339 @@ Quá trình thực hiện giúp củng cố kiến thức lập trình Full-stac
 ⭐ THANK YOU FOR VISITING MY PROJECT ⭐
 
 ---
+---
+
+# 31. HÌNH ẢNH MINH CHỨNG CHI TIẾT
+
+Toàn bộ hình ảnh thực hành và kiểm thử dự án Ocean Express Nha Trang.
+
+### 01 Postman LoginAdmin
+
+![01 Postman LoginAdmin](./screenshots/01_Postman_LoginAdmin.png)
+
+---
+
+### 02 Postman Register
+
+![02 Postman Register](./screenshots/02_Postman_Register.png)
+
+---
+
+### 03 Postman GetProfile
+
+![03 Postman GetProfile](./screenshots/03_Postman_GetProfile.png)
+
+---
+
+### 04 Postman AdminCheck
+
+![04 Postman AdminCheck](./screenshots/04_Postman_AdminCheck.png)
+
+---
+
+### 05 Postman Forbidden
+
+![05 Postman Forbidden](./screenshots/05_Postman_Forbidden.png)
+
+---
+
+### 06 Postman CreateRoute
+
+![06 Postman CreateRoute](./screenshots/06_Postman_CreateRoute.png)
+
+---
+
+### 07 Postman GetRoutes
+
+![07 Postman GetRoutes](./screenshots/07_Postman_GetRoutes.png)
+
+---
+
+### 08 Postman SearchRoutes
+
+![08 Postman SearchRoutes](./screenshots/08_Postman_SearchRoutes.png)
+
+---
+
+### 09 Postman CreateStop
+
+![09 Postman CreateStop](./screenshots/09_Postman_CreateStop.png)
+
+---
+
+### 10 Postman GetStops
+
+![10 Postman GetStops](./screenshots/10_Postman_GetStops.png)
+
+---
+
+### 11 Postman CreateVehicle
+
+![11 Postman CreateVehicle](./screenshots/11_Postman_CreateVehicle.png)
+
+---
+
+### 12 Postman GetVehicles
+
+![12 Postman GetVehicles](./screenshots/12_Postman_GetVehicles.png)
+
+---
+
+### 13 Postman FilterVehicles
+
+![13 Postman FilterVehicles](./screenshots/13_Postman_FilterVehicles.png)
+
+---
+
+### 14 Postman CreateDriver
+
+![14 Postman CreateDriver](./screenshots/14_Postman_CreateDriver.png)
+
+---
+
+### 15 Postman GetDrivers
+
+![15 Postman GetDrivers](./screenshots/15_Postman_GetDrivers.png)
+
+---
+
+### 16 Postman SearchDrivers
+
+![16 Postman SearchDrivers](./screenshots/16_Postman_SearchDrivers.png)
+
+---
+
+### 17 Postman CreateTrip
+
+![17 Postman CreateTrip](./screenshots/17_Postman_CreateTrip.png)
+
+---
+
+### 18 Postman GetTrips
+
+![18 Postman GetTrips](./screenshots/18_Postman_GetTrips.png)
+
+---
+
+### 19 Postman TripConflict
+
+![19 Postman TripConflict](./screenshots/19_Postman_TripConflict.png)
+
+---
+
+### 20 Postman CreateBooking
+
+![20 Postman CreateBooking](./screenshots/20_Postman_CreateBooking.png)
+
+---
+
+### 21 Postman GetBookings
+
+![21 Postman GetBookings](./screenshots/21_Postman_GetBookings.png)
+
+---
+
+### 22 Postman AvailableSeats
+
+![22 Postman AvailableSeats](./screenshots/22_Postman_AvailableSeats.png)
+
+---
+
+### 23 Postman UpdateBooking
+
+![23 Postman UpdateBooking](./screenshots/23_Postman_UpdateBooking.png)
+
+---
+
+### 24 Postman CancelBooking
+
+![24 Postman CancelBooking](./screenshots/24_Postman_CancelBooking.png)
+
+---
+
+### 25 Postman BoardBooking
+
+![25 Postman BoardBooking](./screenshots/25_Postman_BoardBooking.png)
+
+---
+
+### 26 Web Login
+
+![26 Web Login](./screenshots/26_Web_Login.png)
+
+---
+
+### 27 Web Dashboard
+
+![27 Web Dashboard](./screenshots/27_Web_Dashboard.png)
+
+---
+
+### 28 Web Routes
+
+![28 Web Routes](./screenshots/28_Web_Routes.png)
+
+---
+
+### 29 Web Vehicles
+
+![29 Web Vehicles](./screenshots/29_Web_Vehicles.png)
+
+---
+
+### 30 Web Trips
+
+![30 Web Trips](./screenshots/30_Web_Trips.png)
+
+---
+
+### 31 Web Bookings
+
+![31 Web Bookings](./screenshots/31_Web_Bookings.png)
+
+---
+
+### 32 Mobile Login
+
+![32 Mobile Login](./screenshots/32_Mobile_Login.png)
+
+---
+
+### 32 MongoDB Atlas
+
+![32 MongoDB Atlas](./screenshots/32_MongoDB_Atlas.png)
+
+---
+
+### 33 Mobile Home
+
+![33 Mobile Home](./screenshots/33_Mobile_Home.png)
+
+---
+
+### 33 Mobile Login
+
+![33 Mobile Login](./screenshots/33_Mobile_Login.png)
+
+---
+
+### 34 Mobile Home
+
+![34 Mobile Home](./screenshots/34_Mobile_Home.png)
+
+---
+
+### 35 Mobile Trips
+
+![35 Mobile Trips](./screenshots/35_Mobile_Trips.png)
+
+---
+
+### 36 Mobile TripDetail
+
+![36 Mobile TripDetail](./screenshots/36_Mobile_TripDetail.png)
+
+---
+
+### 37 Mobile Booking
+
+![37 Mobile Booking](./screenshots/37_Mobile_Booking.png)
+
+---
+
+### 38 Mobile BookingSuccess
+
+![38 Mobile BookingSuccess](./screenshots/38_Mobile_BookingSuccess.png)
+
+---
+
+### 39 Mobile MyTickets
+
+![39 Mobile MyTickets](./screenshots/39_Mobile_MyTickets.png)
+
+---
+
+### 40 Mobile CancelTicket
+
+![40 Mobile CancelTicket](./screenshots/40_Mobile_CancelTicket.png)
+
+---
+
+### 40A Mobile UpdatePickup
+
+![40A Mobile UpdatePickup](./screenshots/40A_Mobile_UpdatePickup.png)
+
+---
+
+### 41 Mobile Profile
+
+![41 Mobile Profile](./screenshots/41_Mobile_Profile.png)
+
+---
+
+### 42 Mobile Driver
+
+![42 Mobile Driver](./screenshots/42_Mobile_Driver.png)
+
+---
+
+### 43 Mobile Boarding
+
+![43 Mobile Boarding](./screenshots/43_Mobile_Boarding.png)
+
+---
+
+### 44 Mobile GPS
+
+![44 Mobile GPS](./screenshots/44_Mobile_GPS.png)
+
+---
+
+### 45 Mobile NetworkError
+
+![45 Mobile NetworkError](./screenshots/45_Mobile_NetworkError.png)
+
+---
+
+### 46 Web Mobile Sync
+
+![46 Web Mobile Sync](./screenshots/46_Web_Mobile_Sync.png)
+
+---
+
+### 47 EAS BuildSuccess
+
+![47 EAS BuildSuccess](./screenshots/47_EAS_BuildSuccess.png)
+
+---
+
+### 48 APK Download
+
+![48 APK Download](./screenshots/48_APK_Download.png)
+
+---
+
+### 49 APK Installed
+
+![49 APK Installed](./screenshots/49_APK_Installed.png)
+
+---
+
+### 50 APK Login
+
+![50 APK Login](./screenshots/50_APK_Login.png)
+
+---
+
+### 51 APK Home
+
+![51 APK Home](./screenshots/51_APK_Home.png)
+
+---
+
+### Ảnh 31A – Quản lý hành khách
+
+![Ảnh 31A – Quản lý hành khách](./screenshots/%E1%BA%A2nh%2031A%20%E2%80%93%20Qu%E1%BA%A3n%20l%C3%BD%20h%C3%A0nh%20kh%C3%A1ch.png)
+
+---
+
