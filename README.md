@@ -1454,7 +1454,7 @@ Trong tương lai, hệ thống có thể được mở rộng:
 - **Vai trò:** Passenger.
 - **Role:** `passenger`.
 - **Quyền hạn:** Đặt vé và quản lý vé thuộc tài khoản cá nhân.
-- **Email:** `dtnbdnn2@gmail.com`
+- **Email:**  dtnbdnn2@gmail.com
 - **Mật khẩu:** dtnbdnn29804
 - **Trạng thái:** Đang hoạt động.
 - **Nền tảng sử dụng:** Mobile và Postman.
