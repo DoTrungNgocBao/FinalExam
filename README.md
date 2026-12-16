@@ -1366,40 +1366,130 @@ Trong tương lai, hệ thống có thể được mở rộng:
 
 ---
 
-# 30. KẾT LUẬN
 
-Dự án OCEAN EXPRESS NHA TRANG là kết quả vận dụng các kiến thức đã học trong quá trình thực hành NodeJS và React Native.
 
-Thông qua dự án, sinh viên đã thực hiện xây dựng Backend theo mô hình MVC, thiết kế cơ sở dữ liệu MongoDB, phát triển RESTful API, triển khai hệ thống xác thực và phân quyền, xây dựng Website quản trị và ứng dụng Mobile.
+---
+--- # 32. TÀI KHOẢN KIỂM THỬ DÀNH CHO GIẢNG VIÊN
 
-Hệ thống hỗ trợ các nghiệp vụ quản lý vận tải hành khách, đặt vé trực tuyến, quản lý chuyến xe và kiểm tra quyền truy cập dữ liệu.
+## 32.1. Tài khoản quản trị viên – ADMIN
 
-Dự án được triển khai trên Render, sử dụng MongoDB Atlas và đóng gói thành APK Android thông qua EAS Build.
+- **Tên tài khoản:** Quản trị viên Ocean Express.
+- **Vai trò:** Admin.
+- **Quyền hạn:** Quản trị toàn bộ hệ thống.
+- **Email:**  gbao2984@gmail.com
+- **Mật khẩu:** dtnbdnn29804
+- **Nền tảng sử dụng:** Website và Postman.
 
-Quá trình thực hiện giúp củng cố kiến thức lập trình Full-stack, phát triển ứng dụng Mobile, thiết kế cơ sở dữ liệu, kiểm thử API và triển khai sản phẩm trên môi trường thực tế.
+### Chức năng kiểm thử
 
-Đây là nền tảng để tiếp tục nghiên cứu và phát triển những hệ thống phần mềm có quy mô lớn hơn trong tương lai.
+- Xem Dashboard thống kê.
+- Quản lý tuyến xe.
+- Quản lý điểm đón.
+- Quản lý phương tiện.
+- Quản lý tài xế.
+- Quản lý chuyến xe.
+- Quản lý hành khách.
+- Quản lý danh sách vé.
+
+[Truy cập Website quản trị](https://ocean-express-nha-trang.onrender.com)
 
 ---
 
-# 👨‍💻 DEVELOPER
+## 32.2. Tài khoản hành khách – PASSENGER
 
-**Đỗ Trung Ngọc Bảo**
+- **Họ và tên:** Đỗ Trung Ngọc Bảo - Demo.
+- **Vai trò:** Passenger.
+- **Quyền hạn:** Sử dụng dịch vụ và quản lý vé cá nhân.
+- **Email:** rahlanthien24@gmail.com
+- **Mật khẩu:** dtnbdnn29804
+- **Nền tảng sử dụng:** Mobile và Postman.
+
+### Chức năng kiểm thử
+
+- Đăng nhập ứng dụng.
+- Xem danh sách chuyến xe.
+- Xem số ghế còn trống.
+- Chọn điểm đón.
+- Đặt vé trực tuyến.
+- Xem chi tiết vé.
+- Hủy vé.
+- Cập nhật thông tin cá nhân.
+- Sử dụng tính năng vị trí.
+
+---
+
+## 32.3. Tài khoản tài xế – DRIVER
+
+- **Tên tài khoản:** Tài xế Ocean Express.
+- **Vai trò:** Driver.
+- **Quyền hạn:** Quản lý các chuyến xe được phân công.
+- **Email:**  dotrungngocbao@gmail.com
+- **Mật khẩu:**  dtnbdnn29804
+- **Nền tảng sử dụng:** Mobile và RESTful API.
+
+### Chức năng kiểm thử
+
+- Xem danh sách chuyến xe được phân công.
+- Xem thông tin phương tiện.
+- Xem danh sách hành khách.
+- Xác nhận hành khách lên xe.
+- Cập nhật trạng thái khởi hành.
+- Hoàn thành chuyến xe.
+- Đồng bộ dữ liệu với hệ thống quản trị.
+
+---
+
+## 32.4. Tài khoản hành khách thứ hai – PASSENGER TEST 02
+
+- **Họ và tên:** Hành khách Test 02.
+- **Vai trò:** Passenger.
+- **Quyền hạn:** Đặt vé và quản lý vé thuộc tài khoản cá nhân.
+- **Email:**  đtnbnn2@gmail.com
+- **Mật khẩu:**  dtnbdnn29804
+- **Nền tảng sử dụng:** Mobile và Postman.
+- **Mục đích:** Kiểm thử phân quyền và bảo mật dữ liệu giữa hai tài khoản hành khách.
+
+### Kết quả kiểm thử quyền sở hữu vé
+
+- Hành khách Test 02 đặt vé thành công.
+- Hành khách thứ nhất gửi yêu cầu xem vé của Hành khách Test 02.
+- Backend từ chối truy cập.
+- HTTP Status: 403 Forbidden.
+- Thông báo: Bạn không có quyền xem vé này.
+- Kết quả: PASS.
+
+---
+
+## 32.5. Bảng tổng hợp vai trò
+
+| Tài khoản | Role | Website | Mobile | Quyền hạn |
+|---|---|---|---|---|
+| Quản trị viên Ocean Express | admin | Có | — | Quản trị hệ thống |
+| Đỗ Trung Ngọc Bảo - Demo | passenger | — | Có | Đặt và quản lý vé cá nhân |
+| Tài xế Ocean Express | driver | — | Có | Quản lý chuyến xe được giao |
+| Hành khách Test 02 | passenger | — | Có | Kiểm thử nghiệp vụ và quyền sở hữu vé |
+
+## 32.6. Liên kết kiểm thử
+
+- [Website quản trị](https://ocean-express-nha-trang.onrender.com)
+- [RESTful API Health Check](https://ocean-express-nha-trang.onrender.com/api/health)
+- [Tải APK Android](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9)
+- [Postman Collection – 21 Request](./postman/OceanExpress.postman_collection.json)
+- [Tài liệu kỹ thuật DOC.md](./DOC.md)
+- [55 hình ảnh minh chứng](./screenshots)
+
+Thông tin đăng nhập được cung cấp riêng cho giảng viên để đảm bảo an toàn dữ liệu.
+
+---
+
+**DEVELOPED BY ĐỖ TRUNG NGỌC BẢO**
 
 **OCEAN EXPRESS NHA TRANG**
 
-**NHA TRANG · SHUTTLE SERVICE**
-
-**NODEJS × REACT NATIVE × MONGODB**
-
-© 2026 – FinalExam Project.
+**FINAL EXAM 2026**
 
 🌊 Kết nối hành trình – Nâng tầm trải nghiệm.
 
-⭐ THANK YOU FOR VISITING MY PROJECT ⭐
-
----
----
 
 # 31. HÌNH ẢNH MINH CHỨNG CHI TIẾT
 
@@ -1737,123 +1827,34 @@ Toàn bộ hình ảnh thực hành và kiểm thử dự án Ocean Express Nha 
 
 ---
 
-# 32. TÀI KHOẢN KIỂM THỬ DÀNH CHO GIẢNG VIÊN
+# 33. KẾT LUẬN
 
-## 32.1. Tài khoản quản trị viên – ADMIN
+Dự án OCEAN EXPRESS NHA TRANG là kết quả vận dụng các kiến thức đã học trong quá trình thực hành NodeJS và React Native.
 
-- **Tên tài khoản:** Quản trị viên Ocean Express.
-- **Vai trò:** Admin.
-- **Quyền hạn:** Quản trị toàn bộ hệ thống.
-- **Email:**  gbao2984@gmail.com
-- **Mật khẩu:** dtnbdnn29804
-- **Nền tảng sử dụng:** Website và Postman.
+Thông qua dự án, sinh viên đã thực hiện xây dựng Backend theo mô hình MVC, thiết kế cơ sở dữ liệu MongoDB, phát triển RESTful API, triển khai hệ thống xác thực và phân quyền, xây dựng Website quản trị và ứng dụng Mobile.
 
-### Chức năng kiểm thử
+Hệ thống hỗ trợ các nghiệp vụ quản lý vận tải hành khách, đặt vé trực tuyến, quản lý chuyến xe và kiểm tra quyền truy cập dữ liệu.
 
-- Xem Dashboard thống kê.
-- Quản lý tuyến xe.
-- Quản lý điểm đón.
-- Quản lý phương tiện.
-- Quản lý tài xế.
-- Quản lý chuyến xe.
-- Quản lý hành khách.
-- Quản lý danh sách vé.
+Dự án được triển khai trên Render, sử dụng MongoDB Atlas và đóng gói thành APK Android thông qua EAS Build.
 
-[Truy cập Website quản trị](https://ocean-express-nha-trang.onrender.com)
+Quá trình thực hiện giúp củng cố kiến thức lập trình Full-stack, phát triển ứng dụng Mobile, thiết kế cơ sở dữ liệu, kiểm thử API và triển khai sản phẩm trên môi trường thực tế.
+
+Đây là nền tảng để tiếp tục nghiên cứu và phát triển những hệ thống phần mềm có quy mô lớn hơn trong tương lai.
 
 ---
 
-## 32.2. Tài khoản hành khách – PASSENGER
+# 👨‍💻 DEVELOPER
 
-- **Họ và tên:** Đỗ Trung Ngọc Bảo - Demo.
-- **Vai trò:** Passenger.
-- **Quyền hạn:** Sử dụng dịch vụ và quản lý vé cá nhân.
-- **Email:** rahlanthien24@gmail.com
-- **Mật khẩu:** dtnbdnn29804
-- **Nền tảng sử dụng:** Mobile và Postman.
-
-### Chức năng kiểm thử
-
-- Đăng nhập ứng dụng.
-- Xem danh sách chuyến xe.
-- Xem số ghế còn trống.
-- Chọn điểm đón.
-- Đặt vé trực tuyến.
-- Xem chi tiết vé.
-- Hủy vé.
-- Cập nhật thông tin cá nhân.
-- Sử dụng tính năng vị trí.
-
----
-
-## 32.3. Tài khoản tài xế – DRIVER
-
-- **Tên tài khoản:** Tài xế Ocean Express.
-- **Vai trò:** Driver.
-- **Quyền hạn:** Quản lý các chuyến xe được phân công.
-- **Email:**  dotrungngocbao@gmail.com
-- **Mật khẩu:**  dtnbdnn29804
-- **Nền tảng sử dụng:** Mobile và RESTful API.
-
-### Chức năng kiểm thử
-
-- Xem danh sách chuyến xe được phân công.
-- Xem thông tin phương tiện.
-- Xem danh sách hành khách.
-- Xác nhận hành khách lên xe.
-- Cập nhật trạng thái khởi hành.
-- Hoàn thành chuyến xe.
-- Đồng bộ dữ liệu với hệ thống quản trị.
-
----
-
-## 32.4. Tài khoản hành khách thứ hai – PASSENGER TEST 02
-
-- **Họ và tên:** Hành khách Test 02.
-- **Vai trò:** Passenger.
-- **Quyền hạn:** Đặt vé và quản lý vé thuộc tài khoản cá nhân.
-- **Email:**  đtnbnn2@gmail.com
-- **Mật khẩu:**  dtnbdnn29804
-- **Nền tảng sử dụng:** Mobile và Postman.
-- **Mục đích:** Kiểm thử phân quyền và bảo mật dữ liệu giữa hai tài khoản hành khách.
-
-### Kết quả kiểm thử quyền sở hữu vé
-
-- Hành khách Test 02 đặt vé thành công.
-- Hành khách thứ nhất gửi yêu cầu xem vé của Hành khách Test 02.
-- Backend từ chối truy cập.
-- HTTP Status: 403 Forbidden.
-- Thông báo: Bạn không có quyền xem vé này.
-- Kết quả: PASS.
-
----
-
-## 32.5. Bảng tổng hợp vai trò
-
-| Tài khoản | Role | Website | Mobile | Quyền hạn |
-|---|---|---|---|---|
-| Quản trị viên Ocean Express | admin | Có | — | Quản trị hệ thống |
-| Đỗ Trung Ngọc Bảo - Demo | passenger | — | Có | Đặt và quản lý vé cá nhân |
-| Tài xế Ocean Express | driver | — | Có | Quản lý chuyến xe được giao |
-| Hành khách Test 02 | passenger | — | Có | Kiểm thử nghiệp vụ và quyền sở hữu vé |
-
-## 32.6. Liên kết kiểm thử
-
-- [Website quản trị](https://ocean-express-nha-trang.onrender.com)
-- [RESTful API Health Check](https://ocean-express-nha-trang.onrender.com/api/health)
-- [Tải APK Android](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9)
-- [Postman Collection – 21 Request](./postman/OceanExpress.postman_collection.json)
-- [Tài liệu kỹ thuật DOC.md](./DOC.md)
-- [55 hình ảnh minh chứng](./screenshots)
-
-Thông tin đăng nhập được cung cấp riêng cho giảng viên để đảm bảo an toàn dữ liệu.
-
----
-
-**DEVELOPED BY ĐỖ TRUNG NGỌC BẢO**
+**Đỗ Trung Ngọc Bảo**
 
 **OCEAN EXPRESS NHA TRANG**
 
-**FINAL EXAM 2026**
+**NHA TRANG · SHUTTLE SERVICE**
+
+**NODEJS × REACT NATIVE × MONGODB**
+
+© 2026 – FinalExam Project.
 
 🌊 Kết nối hành trình – Nâng tầm trải nghiệm.
+
+⭐ THANK YOU FOR VISITING MY PROJECT ⭐
