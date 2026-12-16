@@ -1,163 +1,872 @@
-@'
-const fs = require("fs");
-
-const path = "postman/OceanExpress.postman_collection.json";
-const collection = JSON.parse(fs.readFileSync(path, "utf8"));
-
-collection.info.name =
-  "OCEAN EXPRESS NHA TRANG - FINAL SUBMISSION";
-
-delete collection.info._collection_link;
-delete collection.info._exporter_id;
-
-const variables = {
-  baseUrl: "https://ocean-express-nha-trang.onrender.com",
-  adminEmail: "",
-  adminPassword: "",
-  adminToken: "",
-  passengerEmail: "",
-  passengerPassword: "",
-  passengerToken: "",
-  driverToken: "",
-  testRouteId: "",
-  bookingId: "",
-  otherBookingId: "6b2229bde6e287b7719f78c7",
-  tripId: "6b21e6233596ce2125d01aba",
-  stopId: "6b20b70618d80f226f22eb1e"
-};
-
-collection.variable = Object.entries(variables).map(
-  ([key, value]) => ({
-    key,
-    value,
-    type: "string"
-  })
-);
-
-function updateUrl(item, endpoint) {
-  item.request.url = {
-    raw: "{{baseUrl}}" + endpoint,
-    host: ["{{baseUrl}}"],
-    path: endpoint.split("/").filter(Boolean)
-  };
+{
+  "info": {
+    "name": "OCEAN EXPRESS NHA TRANG - FINAL SUBMISSION",
+    "description": "FinalExam 2026 - Developed by Do Trung Ngoc Bao. RESTful API Testing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://ocean-express-nha-trang.onrender.com"
+    },
+    {
+      "key": "adminEmail",
+      "value": ""
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "passengerEmail",
+      "value": ""
+    },
+    {
+      "key": "passengerPassword",
+      "value": ""
+    },
+    {
+      "key": "passengerToken",
+      "value": ""
+    },
+    {
+      "key": "driverToken",
+      "value": ""
+    },
+    {
+      "key": "testRouteId",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    },
+    {
+      "key": "otherBookingId",
+      "value": "6b2229bde6e287b7719f78c7"
+    },
+    {
+      "key": "tripId",
+      "value": "6b21e6233596ce2125d01aba"
+    },
+    {
+      "key": "stopId",
+      "value": "6b20b70618d80f226f22eb1e"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Login Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login Admin successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.user.role).to.eql('admin');",
+              "    pm.expect(data.token).to.be.a('string');",
+              "    pm.collectionVariables.set('adminToken', data.token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Get Routes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get routes successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/routes"
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Get Stops",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get stops successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/stops"
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Get Vehicles",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get vehicles successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vehicles"
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Get Drivers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get drivers successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/drivers"
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Get Trips",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get trips successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/trips"
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Get Bookings",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get bookings successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings"
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Create Route",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('testRouteId');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Create route successfully', function () {",
+              "    pm.response.to.have.status(201);",
+              "    const res = pm.response.json();",
+              "    pm.expect(res.success).to.eql(true);",
+              "    pm.expect(res.data._id).to.exist;",
+              "    pm.collectionVariables.set('testRouteId', res.data._id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"TEST01\",\n  \"name\": \"Tuyến kiểm thử\",\n  \"origin\": \"Nha Trang\",\n  \"destination\": \"Cam Lâm\",\n  \"distance\": 30,\n  \"duration\": 45,\n  \"price\": 60000,\n  \"active\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/routes"
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Update Route",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Update route successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"TEST01\",\n  \"name\": \"Tuyến kiểm thử đã cập nhật\",\n  \"origin\": \"Nha Trang\",\n  \"destination\": \"Cam Lâm\",\n  \"distance\": 35,\n  \"duration\": 50,\n  \"price\": 65000,\n  \"active\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/routes/{{testRouteId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Delete Route",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Delete route successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "    pm.collectionVariables.unset('testRouteId');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/routes/{{testRouteId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "11 - Login Passenger",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login passenger successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.user.role).to.eql('passenger');",
+              "    pm.expect(data.token).to.be.a('string');",
+              "    pm.collectionVariables.set('passengerToken', data.token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{passengerEmail}}\",\n  \"password\": \"{{passengerPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "response": []
+    },
+    {
+      "name": "12 - Get Profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get profile successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/profile"
+      },
+      "response": []
+    },
+    {
+      "name": "13 - Update Profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Update profile successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullname\": \"Đỗ Trung Ngọc Bảo - Demo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/auth/profile"
+      },
+      "response": []
+    },
+    {
+      "name": "14 - Create Booking",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('bookingId');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Create booking successfully', function () {",
+              "    pm.response.to.have.status(201);",
+              "    const res = pm.response.json();",
+              "    pm.expect(res.success).to.eql(true);",
+              "    pm.expect(res.data._id).to.exist;",
+              "    pm.expect(res.data.status).to.eql('confirmed');",
+              "    pm.collectionVariables.set('bookingId', res.data._id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trip\": \"{{tripId}}\",\n  \"pickupStop\": \"{{stopId}}\",\n  \"quantity\": 1,\n  \"note\": \"Dat ve kiem thu Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/bookings"
+      },
+      "response": []
+    },
+    {
+      "name": "15 - Cancel Booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Cancel booking successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const res = pm.response.json();",
+              "    pm.expect(res.success).to.eql(true);",
+              "    pm.expect(res.data.status).to.eql('cancelled');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "16 - Get Booking Detail",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get booking detail successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const res = pm.response.json();",
+              "    pm.expect(res.success).to.eql(true);",
+              "    pm.expect(res.data._id).to.eql(pm.collectionVariables.get('bookingId'));",
+              "    pm.expect(res.data.status).to.eql('cancelled');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "17 - Unauthorized Access",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unauthorized access is blocked', function () {",
+              "    pm.response.to.have.status(401);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/profile"
+      },
+      "response": []
+    },
+    {
+      "name": "18 - Forbidden Access",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Passenger cannot access admin resources', function () {",
+              "    pm.response.to.have.status(403);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vehicles"
+      },
+      "response": []
+    },
+    {
+      "name": "19 - Invalid ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid ObjectId is rejected', function () {",
+              "    pm.response.to.have.status(400);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings/abc123"
+      },
+      "response": []
+    },
+    {
+      "name": "20 - Invalid Input",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Negative booking quantity is rejected', function () {",
+              "    pm.response.to.have.status(400);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trip\": \"{{tripId}}\",\n  \"pickupStop\": \"{{stopId}}\",\n  \"quantity\": -1,\n  \"note\": \"Kiem thu du lieu sai\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/bookings"
+      },
+      "response": []
+    },
+    {
+      "name": "21 - Booking Ownership",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Passenger cannot access another test passenger booking', function () {",
+              "    pm.response.to.have.status(403);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passengerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bookings/{{otherBookingId}}"
+      },
+      "response": []
+    }
+  ]
 }
-
-const expectedStatus = [
-  200, 200, 200, 200, 200,
-  200, 200, 201, 200, 200,
-  200, 200, 200, 201, 200,
-  200, 401, 403, 400, 400,
-  403
-];
-
-collection.item.forEach((item, index) => {
-  const request = item.request;
-
-  if (index === 0) {
-    updateUrl(item, "/api/auth/login");
-  }
-
-  if (index === 8 || index === 9) {
-    updateUrl(item, "/api/routes/{{testRouteId}}");
-  }
-
-  if (index === 14 || index === 15) {
-    updateUrl(item, "/api/bookings/{{bookingId}}");
-  }
-
-  if (index === 20) {
-    updateUrl(item, "/api/bookings/{{otherBookingId}}");
-  }
-
-  if ([0, 10, 16].includes(index)) {
-    request.auth = {
-      type: "noauth"
-    };
-  }
-
-  if (request.body && request.body.mode === "raw") {
-    request.header = request.header || [];
-
-    request.header = request.header.filter(
-      h => h.key.toLowerCase() !== "content-type"
-    );
-
-    request.header.push({
-      key: "Content-Type",
-      value: "application/json",
-      type: "text"
-    });
-  }
-
-  item.response = [];
-
-  item.event = item.event || [];
-
-  let test = item.event.find(
-    event => event.listen === "test"
-  );
-
-  if (!test) {
-    test = {
-      listen: "test",
-      script: {
-        type: "text/javascript",
-        exec: []
-      }
-    };
-
-    item.event.push(test);
-  }
-
-  if (!Array.isArray(test.script.exec)) {
-    test.script.exec = [];
-  }
-
-  if (![0, 7, 10, 13].includes(index)) {
-    test.script.exec = [
-      'pm.test("HTTP status is ' +
-      expectedStatus[index] +
-      '", function () {',
-
-      '    pm.response.to.have.status(' +
-      expectedStatus[index] +
-      ');',
-
-      '});',
-      '',
-      'pm.test("Response success is correct", function () {',
-      '    const data = pm.response.json();',
-
-      '    pm.expect(data.success).to.eql(' +
-      (expectedStatus[index] < 400) +
-      ');',
-
-      '});'
-    ];
-  }
-});
-
-collection.info.description =
-  "OCEAN EXPRESS NHA TRANG - FinalExam 2026\n" +
-  "Developed by Do Trung Ngoc Bao.\n" +
-  "21 requests for RESTful API testing.\n" +
-  "Enter demo account credentials before testing.\n" +
-  "Update tripId and stopId for an available future trip.\n" +
-  "Run Create Route before Update and Delete Route.\n" +
-  "Run Create Booking before Cancel and Get Booking Detail.\n" +
-  "Use a different demo passenger booking for ownership testing.";
-
-fs.writeFileSync(
-  path,
-  JSON.stringify(collection, null, 2),
-  "utf8"
-);
-
-console.log("====================================");
-console.log("OCEAN EXPRESS NHA TRANG");
-console.log("POSTMAN COLLECTION UPDATED");
-console.log("Requests:", collection.item.length);
-console.log("Variables:", collection.variable.length);
-console.log("Format: Postman Collection v2.1");
-console.log("====================================");
-'@ | node
