@@ -1452,12 +1452,13 @@ Trong tương lai, hệ thống có thể được mở rộng:
 
 - **Họ và tên:** Hành khách Test 02.
 - **Vai trò:** Passenger.
+- **Role:** `passenger`.
 - **Quyền hạn:** Đặt vé và quản lý vé thuộc tài khoản cá nhân.
-- **Email:**  đtnbnn2@gmail.com
-- **Mật khẩu:**  dtnbdnn29804
+- **Email:** `dtnbdnn2@gmail.com`
+- **Mật khẩu:** dtnbdnn29804
+- **Trạng thái:** Đang hoạt động.
 - **Nền tảng sử dụng:** Mobile và Postman.
 - **Mục đích:** Kiểm thử phân quyền và bảo mật dữ liệu giữa hai tài khoản hành khách.
-
 ### Kết quả kiểm thử quyền sở hữu vé
 
 - Hành khách Test 02 đặt vé thành công.
