@@ -739,7 +739,7 @@ quản lý vận tải, đặt vé trực tuyến.
 
 ![04](./screenshots/04_Postman_AdminCheck.png)
 
-### 05 – Forbidden
+### Ảnh 05 – Đăng nhập tài khoản hành khách thành công (200 OK)
 
 ![05](./screenshots/05_Postman_Forbidden.png)
 
@@ -850,7 +850,7 @@ quản lý vận tải, đặt vé trực tuyến.
 
 ![30](./screenshots/30_Web_Trips.png)
 
-### 31 – Quản lý vé
+### Ảnh 31 – Giao diện quản lý tài xế
 
 ![31](./screenshots/31_Web_Bookings.png)
 
@@ -933,7 +933,7 @@ quản lý vận tải, đặt vé trực tuyến.
 
 ![42](./screenshots/42_Mobile_Driver.png)
 
-### 43 – Xác nhận lên xe
+### Ảnh 43 – Quản lý chuyến xe được phân công và xác nhận khởi hành
 
 ![43](./screenshots/43_Mobile_Boarding.png)
 
@@ -948,9 +948,13 @@ quản lý vận tải, đặt vé trực tuyến.
 
 ![44](./screenshots/44_Mobile_GPS.png)
 
-### 45 – Lỗi mạng
+### Ảnh 45 – Kiểm thử xử lý mất kết nối mạng
 
-![45](./screenshots/45_Mobile_NetworkError.png)
+- Ứng dụng hiển thị thông báo không thể kết nối máy chủ.
+- Giao diện vẫn hoạt động, không bị thoát bất ngờ.
+- Kết quả kiểm thử: PASS.
+
+![Kiểm thử lỗi mạng](./screenshots/45_Mobile_NetworkError.png)
 
 ### 46 – Đồng bộ Website và Mobile
 
