@@ -11,7 +11,7 @@
 | Sinh viên | Đỗ Trung Ngọc Bảo |
 | Mã sinh viên | CD-CNTT18A05 |
 | Lớp | CD-CNTT18A |
-| Đề tài | OCEAN EXPRESS NHA TRANG |
+| Đề tài | 15 : OCEAN EXPRESS NHA TRANG |
 | Loại dự án | FinalExam |
 | Công nghệ | NodeJS và React Native |
 | Năm thực hiện | 2026 |
