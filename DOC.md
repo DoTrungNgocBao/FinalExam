@@ -1081,6 +1081,286 @@ Kết quả PASS hoặc FAIL chỉ được cập nhật sau khi chạy kiểm t
 | Video demo | Bổ sung liên kết sau khi quay thực tế |
 
 
+## PHỤ LỤC: API CONTRACT VÀ KIỂM THỬ REST API
+
+### 1. Thông tin hệ thống
+
+- Dự án: OCEAN EXPRESS NHA TRANG
+- Sinh viên: Đỗ Trung Ngọc Bảo
+- Lớp: CDCNTT18A
+- MSSV: CDCNT18A05
+- Backend: NodeJS, Express, MongoDB
+- Giao thức: HTTPS
+- Định dạng dữ liệu: JSON
+- Xác thực: JWT Bearer Token
+
+Base URL:
+
+https://ocean-express-nha-trang.onrender.com
+
+### 2. Danh sách 15 REST API
+
+| STT | Method | Endpoint | Tài khoản kiểm thử | HTTP thành công |
+|---|---|---|---|---|
+| 01 | POST | /api/auth/login | Admin, Passenger | 200 |
+| 02 | GET | /api/routes | Admin | 200 |
+| 03 | GET | /api/stops | Admin | 200 |
+| 04 | GET | /api/vehicles | Admin | 200 |
+| 05 | GET | /api/drivers | Admin | 200 |
+| 06 | GET | /api/trips | Admin | 200 |
+| 07 | GET | /api/bookings | Admin | 200 |
+| 08 | POST | /api/routes | Admin | 201 |
+| 09 | PUT | /api/routes/:id | Admin | 200 |
+| 10 | DELETE | /api/routes/:id | Admin | 200 |
+| 11 | GET | /api/auth/profile | Passenger | 200 |
+| 12 | PUT | /api/auth/profile | Passenger | 200 |
+| 13 | POST | /api/bookings | Passenger | 201 |
+| 14 | DELETE | /api/bookings/:id | Passenger | 200 |
+| 15 | GET | /api/bookings/:id | Passenger | 200 |
+
+Danh sách trên được đối chiếu từ Postman Collection.
+Các vai trò trong bảng là tài khoản được sử dụng để kiểm thử,
+không phải toàn bộ quyền truy cập của Backend.
+
+### 3. API đăng nhập
+
+POST /api/auth/login
+
+Request:
+
+```json
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+```
+
+Response thành công mong đợi:
+
+```json
+{
+  "success": true,
+  "token": "JWT_TOKEN",
+  "user": {
+    "role": "admin"
+  }
+}
+```
+
+Token được sử dụng cho các API yêu cầu xác thực.
+
+### 4. API thêm tuyến xe
+
+POST /api/routes
+
+Authorization: Bearer {{adminToken}}
+
+Request:
+
+```json
+{
+  "code": "TEST01",
+  "name": "Tuyến kiểm thử",
+  "origin": "Nha Trang",
+  "destination": "Cam Lâm",
+  "distance": 30,
+  "duration": 45,
+  "price": 60000,
+  "active": true
+}
+```
+
+Response mong đợi: HTTP 201.
+
+```json
+{
+  "success": true,
+  "data": {
+    "_id": "ROUTE_ID"
+  }
+}
+```
+
+Postman tự động lưu ID tuyến xe vào testRouteId.
+
+### 5. API cập nhật tuyến xe
+
+PUT /api/routes/{{testRouteId}}
+
+Authorization: Bearer {{adminToken}}
+
+Request:
+
+```json
+{
+  "code": "TEST01",
+  "name": "Tuyến kiểm thử đã cập nhật",
+  "origin": "Nha Trang",
+  "destination": "Cam Lâm",
+  "distance": 35,
+  "duration": 50,
+  "price": 65000,
+  "active": true
+}
+```
+
+Response mong đợi: HTTP 200, success = true.
+
+### 6. API xóa tuyến xe
+
+DELETE /api/routes/{{testRouteId}}
+
+Authorization: Bearer {{adminToken}}
+
+Không yêu cầu Request Body.
+
+Response mong đợi: HTTP 200, success = true.
+
+### 7. API cập nhật hồ sơ cá nhân
+
+PUT /api/auth/profile
+
+Authorization: Bearer {{passengerToken}}
+
+Request:
+
+```json
+{
+  "fullname": "Đỗ Trung Ngọc Bảo - Demo"
+}
+```
+
+Response mong đợi: HTTP 200, success = true.
+
+### 8. API đặt vé xe
+
+POST /api/bookings
+
+Authorization: Bearer {{passengerToken}}
+
+Request:
+
+```json
+{
+  "trip": "{{tripId}}",
+  "pickupStop": "{{stopId}}",
+  "quantity": 1,
+  "note": "Dat ve kiem thu Postman"
+}
+```
+
+Response mong đợi: HTTP 201.
+
+```json
+{
+  "success": true,
+  "data": {
+    "_id": "BOOKING_ID",
+    "status": "confirmed"
+  }
+}
+```
+
+Postman tự động lưu ID vé vào bookingId.
+
+### 9. API hủy vé
+
+DELETE /api/bookings/{{bookingId}}
+
+Authorization: Bearer {{passengerToken}}
+
+Response mong đợi: HTTP 200.
+
+```json
+{
+  "success": true,
+  "data": {
+    "status": "cancelled"
+  }
+}
+```
+
+Vé được chuyển sang trạng thái cancelled.
+
+### 10. API xem chi tiết vé
+
+GET /api/bookings/{{bookingId}}
+
+Authorization: Bearer {{passengerToken}}
+
+Response mong đợi: HTTP 200.
+
+```json
+{
+  "success": true,
+  "data": {
+    "_id": "BOOKING_ID",
+    "status": "cancelled"
+  }
+}
+```
+
+### 11. Quy ước mã trạng thái HTTP
+
+| Mã HTTP | Ý nghĩa |
+|---|---|
+| 200 | Xử lý thành công |
+| 201 | Tạo dữ liệu thành công |
+| 400 | Dữ liệu đầu vào không hợp lệ |
+| 401 | Chưa xác thực |
+| 403 | Không có quyền truy cập |
+| 404 | Không tìm thấy tài nguyên |
+| 409 | Xung đột dữ liệu |
+| 500 | Lỗi máy chủ |
+
+### 12. Danh sách kiểm thử Postman
+
+| STT | Kịch bản | HTTP mong đợi |
+|---|---|---|
+| 01 | Đăng nhập Admin | 200 |
+| 02 | Danh sách tuyến xe | 200 |
+| 03 | Danh sách điểm đón | 200 |
+| 04 | Danh sách phương tiện | 200 |
+| 05 | Danh sách tài xế | 200 |
+| 06 | Danh sách chuyến xe | 200 |
+| 07 | Danh sách vé | 200 |
+| 08 | Thêm tuyến xe | 201 |
+| 09 | Sửa tuyến xe | 200 |
+| 10 | Xóa tuyến xe | 200 |
+| 11 | Đăng nhập Passenger | 200 |
+| 12 | Xem hồ sơ cá nhân | 200 |
+| 13 | Cập nhật hồ sơ | 200 |
+| 14 | Đặt vé xe | 201 |
+| 15 | Hủy vé | 200 |
+| 16 | Xem chi tiết vé đã hủy | 200 |
+| 17 | Truy cập không có token | 401 |
+| 18 | Passenger truy cập tài nguyên Admin | 403 |
+| 19 | ObjectId sai định dạng | 400 |
+| 20 | Đặt vé với số lượng âm | 400 |
+| 21 | Truy cập vé của người khác | 403 |
+
+Tổng số: 21 request kiểm thử, 15 REST API khác nhau.
+
+Các mã HTTP và JSON trên là kết quả mong đợi được
+xây dựng từ Postman Collection, không thay thế kết
+quả kiểm thử thực tế.
+
+### 13. Tài liệu Postman
+
+- [Postman Collection](postman/OceanExpress.postman_collection.json)
+- [Postman Environment](postman/OceanExpress.postman_environment.json)
+
+### 14. Hướng dẫn kiểm thử
+
+1. Import Collection và Environment vào Postman.
+2. Chọn Environment Ocean Express - FinalExam.
+3. Nhập tài khoản demo Admin và Passenger.
+4. Kiểm tra tripId, stopId và otherBookingId còn hợp lệ.
+5. Chạy lần lượt các request từ 01 đến 21.
+6. Kiểm tra HTTP Status và Test Results.
+7. Ghi nhận PASS hoặc FAIL theo kết quả thực tế.
+8. Không đưa JWT hoặc mật khẩu thật lên GitHub.
+
 ## 26. KẾT LUẬN
 
 Ocean Express Nha Trang là hệ thống quản lý vận tải hành khách tích hợp Backend, Website, Mobile và cơ sở dữ liệu MongoDB.
