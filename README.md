@@ -853,7 +853,7 @@ Các Request bổ sung được quản lý trong Collection hiện tại.
 | 17 | Unauthorized Access | GET | 401 | PASS |
 | 18 | Forbidden Access | GET | 403 | PASS |
 | 19 | Invalid ID | GET | 400 | PASS |
-| 20 | Invalid Input | POST | 400 | Chờ xác nhận |
+| 20 | Invalid Input | POST | 400 | PASS |
 | 21 | Booking Ownership | GET | 403 | PASS |
 
 Bảng trên ghi nhận kết quả từ quá trình thực hành trước đó. Cần chạy lại Collection khi nghiệm thu phiên bản mới.
@@ -938,7 +938,7 @@ Kết quả mong muốn:
 - Không tạo vé mới.
 - Không thay đổi số ghế đã đặt.
 
-Trạng thái: Chờ xác nhận kết quả kiểm thử thực tế.
+**Trạng thái: PASS – Backend từ chối số lượng ghế âm và trả về HTTP 400 Bad Request.**
 
 ## 16.8. Kiểm thử quyền sở hữu vé
 
@@ -2075,6 +2075,30 @@ Quá trình thực hiện giúp củng cố kiến thức lập trình Full-stac
 ---
 
 <div align="center">
+
+## KẾT QUẢ NGHIỆM THU BỔ SUNG
+
+| Nội dung kiểm thử | Kết quả |
+|---|---|
+| Backend triển khai trên Render | PASS |
+| API Health Check | PASS |
+| Đăng nhập Website quản trị | PASS |
+| Hiển thị Dashboard | PASS |
+| Cấu hình Postman Environment | Hoàn thành |
+| Kiểm thử số lượng ghế âm | PASS - HTTP 400 |
+| Tài khoản kiểm thử giảng viên | 4 tài khoản thuộc 3 vai trò |
+| Video demo | Chờ cập nhật liên kết |
+
+### Liên kết sản phẩm
+
+- [Website quản trị](https://ocean-express-nha-trang.onrender.com)
+- [RESTful API](https://ocean-express-nha-trang.onrender.com/api/health)
+- [APK Android](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9)
+- [Postman Collection](./postman/OceanExpress.postman_collection.json)
+- [Postman Environment](./postman/OceanExpress.postman_environment.json)
+- [README và tài khoản kiểm thử](./README.md)
+- [Hình ảnh minh chứng](./screenshots)
+
 
 # 👨‍💻 DEVELOPER
 
