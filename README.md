@@ -974,7 +974,55 @@ Token và ID được lưu bằng Collection Variables theo Scripts của từng
 
 Không công khai Token còn hiệu lực hoặc mật khẩu thật.
 
----
+
+## 16.10. Kiểm thử nghiệp vụ tài xế
+
+Hệ thống hỗ trợ kiểm thử các chức năng dành riêng cho tài xế thông qua RESTful API.
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| POST | /api/auth/login | Đăng nhập tài xế |
+| GET | /api/trips | Xem chuyến xe được phân công |
+| GET | /api/bookings | Xem danh sách hành khách |
+| PUT | /api/bookings/:id/board | Xác nhận hành khách lên xe |
+| PUT | /api/trips/:id/status | Cập nhật trạng thái khởi hành |
+| PUT | /api/bookings/:id/complete | Hoàn thành vé |
+| PUT | /api/trips/:id/status | Hoàn thành chuyến xe |
+
+### Điều kiện kiểm thử
+
+- Tài khoản có vai trò driver.
+- JWT Token còn hiệu lực.
+- Tài xế được phân công đúng chuyến xe.
+- Vé và chuyến xe có trạng thái phù hợp.
+- Không được truy cập trái phép chuyến xe của tài xế khác.
+
+## 16.11. Tổng hợp RESTful API
+
+| Nhóm chức năng | Số API |
+|---|---:|
+| Authentication | 5 |
+| Routes | 5 |
+| Stops | 5 |
+| Vehicles | 5 |
+| Drivers | 5 |
+| Trips | 6 |
+| Bookings | 7 |
+| Tổng API nghiệp vụ và xác thực | 38 |
+| Health Check | 1 |
+| Tổng cộng | 39 |
+
+Hệ thống có 38 API nghiệp vụ và xác thực, vượt yêu cầu tối thiểu 15 API của bài cuối môn.
+
+Danh sách API triển khai trong mã nguồn và danh sách API đã kiểm thử bằng Postman được thống kê riêng.
+
+## 16.12. Tài nguyên kiểm thử
+
+- [Postman Collection](./postman/OceanExpress.postman_collection.json)
+- [Postman Environment](./postman/OceanExpress.postman_environment.json)
+- [Hình ảnh minh chứng](./screenshots)
+- [Tài liệu kỹ thuật](./DOC.md)
+- [API Health Check](https://ocean-express-nha-trang.onrender.com/api/health)
 
 # 17. KIỂM THỬ TÍCH HỢP WEBSITE VÀ MOBILE
 
