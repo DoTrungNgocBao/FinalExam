@@ -63,7 +63,7 @@ Mỗi nhóm người dùng được phân quyền sử dụng các chức năng 
 | Postman Environment | [Tải Environment](./postman/OceanExpress.postman_environment.json) |
 | Tài liệu kỹ thuật | [DOC.md](./DOC.md) |
 | Hình ảnh minh chứng | [Screenshots](./screenshots) |
-| Video demo | Đang cập nhật |
+| Video demo | [Xem video trình diễn dự án](https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing) |
 
 ### Base URL
 
@@ -1401,7 +1401,7 @@ Thông tin đăng nhập phục vụ chấm bài được cung cấp riêng cho 
 | 28 | README.md | Tài liệu hướng dẫn |
 | 29 | DOC.md | Tài liệu kỹ thuật |
 | 30 | Hình ảnh minh chứng | Thư mục screenshots |
-| 31 | Video demo | Chờ cập nhật liên kết |
+| 31 | Video demo | Đã bổ sung | [Xem video](https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing) |
 | 32 | Tài khoản kiểm thử | Admin, Passenger và Driver |
 
 ---
@@ -1471,7 +1471,16 @@ Thông tin đăng nhập phục vụ chấm bài được cung cấp riêng cho 
 
 # 30. VIDEO DEMO DỰ ÁN
 
-Video trình diễn hệ thống Ocean Express Nha Trang.
+### Đường dẫn video demo
+
+🎬 [XEM VIDEO DEMO OCEAN EXPRESS NHA TRANG](https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing)
+
+Video trình diễn dự án kết thúc môn NodeJS và React Native.
+
+- Sinh viên: Đỗ Trung Ngọc Bảo.
+- Chủ đề: 15.
+- Dự án: OCEAN EXPRESS NHA TRANG.
+- Năm thực hiện: 2026.
 
 ## Nội dung trình diễn
 
