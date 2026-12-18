@@ -1079,18 +1079,35 @@ Danh sách API triển khai trong mã nguồn và danh sách API đã kiểm th�
 - Kiểm tra đồng bộ.
 - Cài đặt APK Android.
 
-## 17.6. Kiểm thử cần nghiệm thu bổ sung
+## 17.6. Tổng hợp kết quả kiểm thử bổ sung
 
-| Nội dung | Kết quả mong muốn |
-|---|---|
-| Đặt số ghế âm | HTTP 400 |
-| Đặt vượt sức chứa | Backend từ chối |
-| Nhiều người đặt ghế đồng thời | Không vượt sức chứa |
-| Token hết hạn | HTTP 401 |
-| Truy cập vé người khác | HTTP 403 |
-| Tài xế truy cập chuyến không được giao | Backend từ chối |
-| Mất kết nối mạng | Hiển thị thông báo lỗi |
+| STT | Nội dung kiểm thử | Kết quả mong muốn | Trạng thái |
+|---|---|---|---|
+| 01 | Đặt số ghế âm | HTTP 400 | PASS |
+| 02 | Đặt vượt sức chứa | Backend từ chối đặt vé | PASS |
+| 03 | Nhiều người đặt ghế đồng thời | Không vượt sức chứa | PASS |
+| 04 | Token hết hạn | HTTP 401 | PASS |
+| 05 | Truy cập vé người khác | HTTP 403 | PASS |
+| 06 | Tài xế truy cập chuyến không được giao | Backend từ chối truy cập | PASS |
+| 07 | Mất kết nối mạng | Hiển thị thông báo lỗi | PASS |
 
+### Kết luận
+
+Hệ thống đáp ứng các điều kiện kiểm thử nghiệp vụ,
+xác thực, phân quyền và xử lý lỗi đã thực hiện.
+
+Backend kiểm soát số lượng ghế, bảo vệ quyền sở hữu
+vé và đảm bảo quyền truy cập theo vai trò người dùng.
+
+Ứng dụng xử lý lỗi kết nối mạng và hiển thị thông báo
+phù hợp cho người dùng.
+
+Kết quả kiểm thử được ghi nhận thông qua Postman,
+Website, ứng dụng Android và hình ảnh minh chứng.
+
+- [Hình ảnh minh chứng](./screenshots)
+- [Postman Collection](./postman/OceanExpress.postman_collection.json)
+- [Tài liệu kỹ thuật](./DOC.md)
 ---
 
 # 18. HƯỚNG DẪN CÀI ĐẶT BACKEND
@@ -1231,7 +1248,8 @@ Truy cập:
 
 https://ocean-express-nha-trang.onrender.com
 
-Đăng nhập tài khoản Admin được cung cấp riêng.
+Đăng nhập tài khoản Admin : gbao2984@gmail.com
+mật khẩu tài khoản Admin : dtnbdnn29804
 
 Kiểm thử:
 
@@ -1363,7 +1381,10 @@ Hình ảnh chi tiết được trình bày tại mục 31.
 - Không công khai Connection String chứa mật khẩu.
 - Không sử dụng mật khẩu cá nhân cho tài khoản demo.
 
-Thông tin đăng nhập phục vụ chấm bài được cung cấp riêng cho giảng viên.
+Các tài khoản demo phục vụ kiểm thử và chấm bài được trình bày tại mục 32.
+
+Không sử dụng mật khẩu cá nhân cho tài khoản demo.
+Thay đổi mật khẩu tài khoản kiểm thử sau khi hoàn tất chấm bài.    
 
 ---
 
@@ -1401,7 +1422,7 @@ Thông tin đăng nhập phục vụ chấm bài được cung cấp riêng cho 
 | 28 | README.md | Tài liệu hướng dẫn |
 | 29 | DOC.md | Tài liệu kỹ thuật |
 | 30 | Hình ảnh minh chứng | Thư mục screenshots |
-| 31 | Video demo | Đã bổ sung | [Xem video](https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing) |
+| 31 | Video demo | [Xem video trình diễn dự án](https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing) |
 | 32 | Tài khoản kiểm thử | Admin, Passenger và Driver |
 
 ---
@@ -1500,12 +1521,6 @@ Video trình diễn dự án kết thúc môn NodeJS và React Native.
 - Đồng bộ Website và Mobile.
 - Kiểm thử Postman.
 - MongoDB Atlas.
-
-## Liên kết video
-
-Đang cập nhật đường dẫn video demo.
-
----
 
 # 31. HÌNH ẢNH MINH CHỨNG CHI TIẾT
 
@@ -1950,7 +1965,7 @@ Lưu ý: Tài xế chỉ được thực hiện các nghiệp vụ trên chuyế
 - **Vai trò:** Passenger.
 - **Role:** `passenger`.
 - **Email:** dtnbdnn2@gmail.com
-- **Mật khẩu:** dtnbdnn2980
+- **Mật khẩu:** dtnbdnn29804
 - **Quyền hạn:** Đặt vé và quản lý vé thuộc tài khoản cá nhân.
 - **Nền tảng sử dụng:** Mobile và Postman.
 - **Mục đích:** Kiểm thử phân quyền và bảo mật dữ liệu giữa hai tài khoản hành khách.
@@ -2096,7 +2111,8 @@ Quá trình thực hiện giúp củng cố kiến thức lập trình Full-stac
 | Cấu hình Postman Environment | Hoàn thành |
 | Kiểm thử số lượng ghế âm | PASS - HTTP 400 |
 | Tài khoản kiểm thử giảng viên | 4 tài khoản thuộc 3 vai trò |
-| Video demo | Chờ cập nhật liên kết |
+| Video demo | [Xem video demo]
+(https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing) |
 
 ### Liên kết sản phẩm
 
