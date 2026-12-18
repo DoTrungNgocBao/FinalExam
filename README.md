@@ -1940,8 +1940,8 @@ Lưu ý: Tài xế chỉ được thực hiện các nghiệp vụ trên chuyế
 - **Họ và tên:** Hành khách Test 02.
 - **Vai trò:** Passenger.
 - **Role:** `passenger`.
-- **Email:** `dtnbdnn2@gmail.com`
-- **Mật khẩu:** `dtnbdnn29804`
+- **Email:** dtnbdnn2@gmail.com
+- **Mật khẩu:** dtnbdnn2980
 - **Quyền hạn:** Đặt vé và quản lý vé thuộc tài khoản cá nhân.
 - **Nền tảng sử dụng:** Mobile và Postman.
 - **Mục đích:** Kiểm thử phân quyền và bảo mật dữ liệu giữa hai tài khoản hành khách.
