@@ -1361,6 +1361,105 @@ quả kiểm thử thực tế.
 7. Ghi nhận PASS hoặc FAIL theo kết quả thực tế.
 8. Không đưa JWT hoặc mật khẩu thật lên GitHub.
 
+
+## PHỤ LỤC: DANH SÁCH REST API MỞ RỘNG
+
+Sau khi đối chiếu mã nguồn Backend, hệ thống có
+38 REST API thuộc các nhóm tài khoản và nghiệp vụ,
+cùng 1 API kiểm tra trạng thái máy chủ.
+
+### Nhóm xác thực
+
+| Method | Endpoint |
+|---|---|
+| POST | /api/auth/register |
+| POST | /api/auth/login |
+| GET | /api/auth/profile |
+| PUT | /api/auth/profile |
+| GET | /api/auth/admin-check |
+
+### Nhóm tuyến xe
+
+| Method | Endpoint |
+|---|---|
+| GET | /api/routes |
+| GET | /api/routes/:id |
+| POST | /api/routes |
+| PUT | /api/routes/:id |
+| DELETE | /api/routes/:id |
+
+### Nhóm điểm đón
+
+| Method | Endpoint |
+|---|---|
+| GET | /api/stops |
+| GET | /api/stops/:id |
+| POST | /api/stops |
+| PUT | /api/stops/:id |
+| DELETE | /api/stops/:id |
+
+### Nhóm phương tiện
+
+| Method | Endpoint |
+|---|---|
+| GET | /api/vehicles |
+| GET | /api/vehicles/:id |
+| POST | /api/vehicles |
+| PUT | /api/vehicles/:id |
+| DELETE | /api/vehicles/:id |
+
+### Nhóm tài xế
+
+| Method | Endpoint |
+|---|---|
+| GET | /api/drivers |
+| GET | /api/drivers/:id |
+| POST | /api/drivers |
+| PUT | /api/drivers/:id |
+| DELETE | /api/drivers/:id |
+
+### Nhóm chuyến xe
+
+| Method | Endpoint |
+|---|---|
+| GET | /api/trips |
+| GET | /api/trips/:id |
+| POST | /api/trips |
+| PUT | /api/trips/:id |
+| PUT | /api/trips/:id/status |
+| DELETE | /api/trips/:id |
+
+### Nhóm vé xe
+
+| Method | Endpoint |
+|---|---|
+| GET | /api/bookings |
+| GET | /api/bookings/:id |
+| POST | /api/bookings |
+| PUT | /api/bookings/:id |
+| DELETE | /api/bookings/:id |
+| PUT | /api/bookings/:id/board |
+| PUT | /api/bookings/:id/complete |
+
+### Kiểm tra máy chủ
+
+GET /api/health
+
+### Tổng kết
+
+- 38 REST API tài khoản và nghiệp vụ.
+- 1 API kiểm tra máy chủ.
+- 15 API khác nhau trong Postman Collection hiện tại.
+- 21 request kiểm thử trong Collection.
+- 3 vai trò: Admin, Passenger và Driver.
+- 5 collection nghiệp vụ, không tính users.
+- Website và Android sử dụng chung Backend.
+
+Số lượng API được xác định từ mã nguồn thực tế.
+Kết quả kiểm thử từng API được ghi nhận riêng
+thông qua Postman và minh chứng thực tế.
+
+
 ## 26. KẾT LUẬN
 
 Ocean Express Nha Trang là hệ thống quản lý vận tải hành khách tích hợp Backend, Website, Mobile và cơ sở dữ liệu MongoDB.
