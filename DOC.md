@@ -1470,6 +1470,105 @@ Quá trình triển khai và kiểm thử giúp sinh viên củng cố kiến th
 
 ---
 
+---
+
+# PHỤ LỤC: TỔNG HỢP NGHIỆM THU DỰ ÁN
+
+## 1. Thông tin sản phẩm
+
+- Tên dự án: OCEAN EXPRESS NHA TRANG.
+- Chủ đề: 15.
+- Sinh viên: Đỗ Trung Ngọc Bảo.
+- Công nghệ: NodeJS, ExpressJS, MongoDB và React Native.
+- Mô hình kiến trúc: Client – Server và MVC.
+
+## 2. Đối chiếu yêu cầu kỹ thuật
+
+| STT | Yêu cầu | Nội dung triển khai |
+|---|---|---|
+| 1 | Backend NodeJS | NodeJS và ExpressJS |
+| 2 | Kiến trúc MVC | Models, Views, Controllers, Routes |
+| 3 | Tối thiểu 3 Collection nghiệp vụ | 5 Collection nghiệp vụ |
+| 4 | Quản lý tài khoản | Collection users |
+| 5 | Tối thiểu 15 RESTful API | 38 API nghiệp vụ và xác thực |
+| 6 | CRUD | Tuyến xe, điểm đón, phương tiện, tài xế và chuyến xe |
+| 7 | Tìm kiếm và lọc | Tìm kiếm và lọc dữ liệu nghiệp vụ |
+| 8 | Xác thực | JWT |
+| 9 | Phân quyền | Admin, Passenger, Driver |
+| 10 | Tối thiểu 5 trang Website | 8 nhóm trang chức năng quản trị |
+| 11 | Tối thiểu 5 màn hình Mobile | Các màn hình hành khách và tài xế |
+| 12 | Component và Props | React Native |
+| 13 | State và Hooks | useState, useEffect, useCallback |
+| 14 | Navigation | Stack Navigation và Tab Navigation |
+| 15 | API Service | mobile/services/api.js |
+| 16 | Tính năng thiết bị | GPS |
+| 17 | Xử lý trạng thái | Loading, Empty và Error |
+| 18 | Đồng bộ dữ liệu | Website, Mobile và MongoDB Atlas |
+| 19 | Kiểm thử API | Postman Collection và Environment |
+| 20 | Triển khai HTTPS | Render |
+| 21 | Đóng gói Android | APK thông qua EAS Build |
+| 22 | Quản lý mã nguồn | GitHub |
+| 23 | Tài liệu hướng dẫn | README.md và DOC.md |
+| 24 | Minh chứng thực hành | Thư mục screenshots |
+
+## 3. Quy trình nghiệm thu
+
+### Website quản trị
+
+- Đăng nhập bằng tài khoản Admin.
+- Kiểm tra Dashboard.
+- Kiểm tra chức năng quản lý tuyến xe.
+- Kiểm tra phương tiện, điểm đón và tài xế.
+- Kiểm tra chức năng quản lý chuyến xe.
+- Kiểm tra danh sách hành khách và vé.
+
+### Mobile hành khách
+
+- Đăng nhập và xem chuyến xe.
+- Chọn điểm đón và đặt vé.
+- Kiểm tra tổng tiền và số lượng ghế.
+- Xem vé cá nhân.
+- Cập nhật điểm đón.
+- Hủy vé theo điều kiện nghiệp vụ.
+- Kiểm tra GPS và trạng thái mạng.
+
+### Mobile tài xế
+
+- Đăng nhập tài khoản Driver.
+- Xem chuyến xe được phân công.
+- Xem danh sách hành khách.
+- Xác nhận hành khách lên xe.
+- Cập nhật trạng thái chuyến xe.
+- Hoàn thành hành trình.
+
+### Kiểm thử bảo mật
+
+- Kiểm tra yêu cầu không có JWT Token.
+- Kiểm tra Token không hợp lệ hoặc hết hạn.
+- Kiểm tra truy cập sai quyền.
+- Kiểm tra quyền sở hữu vé.
+- Kiểm tra dữ liệu đầu vào không hợp lệ.
+
+Kết quả PASS hoặc FAIL được xác định dựa trên kết quả chạy thực tế và hình ảnh minh chứng.
+
+## 4. Liên kết nghiệm thu
+
+- [Website quản trị](https://ocean-express-nha-trang.onrender.com)
+- [API Health Check](https://ocean-express-nha-trang.onrender.com/api/health)
+- [GitHub Repository](https://github.com/DoTrungNgocBao/FinalExam)
+- [APK Android](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9)
+- [Postman Collection](./postman/OceanExpress.postman_collection.json)
+- [Postman Environment](./postman/OceanExpress.postman_environment.json)
+- [README.md](./README.md)
+- [Hình ảnh minh chứng](./screenshots)
+
+---
+
+**DEVELOPED BY ĐỖ TRUNG NGỌC BẢO**
+
+**OCEAN EXPRESS NHA TRANG – FINAL EXAM 2026**
+
+
 **Developed by Đỗ Trung Ngọc Bảo**
 
 **OCEAN EXPRESS NHA TRANG**
