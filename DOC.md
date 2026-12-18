@@ -611,6 +611,7 @@ Các chuyển đổi trạng thái được kiểm tra dựa trên vai trò và 
 | 403 | Không có quyền |
 | 404 | Không tìm thấy |
 | 500 | Lỗi máy chủ |
+| 409 | Xung đột dữ liệu hoặc trạng thái nghiệp vụ |
 
 Ví dụ kết quả thực tế khi không có Token:
 
@@ -721,9 +722,16 @@ Sử dụng Scripts After response để lưu Token và ID của dữ liệu ki�
 
 ### 15.4. File Postman
 
-[OceanExpress.postman_collection.json](./postman/OceanExpress.postman_collection.json)
+### 15.4. Tài nguyên kiểm thử Postman
 
-Thông tin đăng nhập kiểm thử được cung cấp riêng cho giảng viên.
+- [Postman Collection](./postman/OceanExpress.postman_collection.json)
+- [Postman Environment](./postman/OceanExpress.postman_environment.json)
+- [README.md và tài khoản kiểm thử](./README.md)
+- [Hình ảnh minh chứng](./screenshots)
+
+Thông tin đăng nhập kiểm thử 
+gbao2984@gmail.com
+dtnbdnn29804
 
 ---
 
@@ -965,6 +973,7 @@ Bao gồm các nhóm:
 | 403 Forbidden | Không có quyền thực hiện hoặc truy cập dữ liệu |
 | 404 Not Found | Không tìm thấy tài nguyên |
 | 500 Internal Server Error | Lỗi xử lý phía máy chủ |
+| 409 | Xung đột dữ liệu hoặc trạng thái nghiệp vụ |
 
 ## 25.5. Quy tắc nghiệp vụ
 
@@ -1095,7 +1104,7 @@ và hình ảnh minh chứng trong thư mục screenshots.
 | APK Android | Liên kết EAS Build |
 | Tài liệu | README.md và DOC.md |
 | Quản lý mã nguồn | GitHub FinalExam |
-| Video demo | Bổ sung liên kết sau khi quay thực tế |
+| Video demo | [Xem video trình diễn dự án](https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing) |
 
 
 ## PHỤ LỤC: API CONTRACT VÀ KIỂM THỬ REST API
@@ -1615,12 +1624,6 @@ Kết quả PASS hoặc FAIL được xác định dựa trên kết quả chạ
 - [Hình ảnh minh chứng](./screenshots)
 
 ---
-
-**DEVELOPED BY ĐỖ TRUNG NGỌC BẢO**
-
-**OCEAN EXPRESS NHA TRANG – FINAL EXAM 2026**
-
-
 **Developed by Đỗ Trung Ngọc Bảo**
 
 **OCEAN EXPRESS NHA TRANG**
