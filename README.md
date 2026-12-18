@@ -975,27 +975,42 @@ Token và ID được lưu bằng Collection Variables theo Scripts của từng
 Không công khai Token còn hiệu lực hoặc mật khẩu thật.
 
 
-## 16.10. Kiểm thử nghiệp vụ tài xế
 
-Hệ thống hỗ trợ kiểm thử các chức năng dành riêng cho tài xế thông qua RESTful API.
+## 16.10. Kiểm thử ràng buộc nghiệp vụ vận tải
 
-| Method | Endpoint | Chức năng |
+Hệ thống kiểm tra các điều kiện nghiệp vụ nhằm đảm bảo dữ liệu chuyến xe, phương tiện và vé được quản lý chính xác.
+
+| STT | Tình huống kiểm thử | Kết quả mong muốn |
 |---|---|---|
-| POST | /api/auth/login | Đăng nhập tài xế |
-| GET | /api/trips | Xem chuyến xe được phân công |
-| GET | /api/bookings | Xem danh sách hành khách |
-| PUT | /api/bookings/:id/board | Xác nhận hành khách lên xe |
-| PUT | /api/trips/:id/status | Cập nhật trạng thái khởi hành |
-| PUT | /api/bookings/:id/complete | Hoàn thành vé |
-| PUT | /api/trips/:id/status | Hoàn thành chuyến xe |
+| 01 | Đặt vé vượt số ghế còn trống | Từ chối đặt vé |
+| 02 | Chọn điểm đón không thuộc tuyến xe | Từ chối đặt vé |
+| 03 | Đặt vé cho chuyến đã khởi hành | Từ chối đặt vé |
+| 04 | Phân công phương tiện bị trùng lịch | Từ chối tạo chuyến |
+| 05 | Phân công tài xế bị trùng lịch | Từ chối tạo chuyến |
+| 06 | Xác nhận lên xe đối với vé đã hủy | Từ chối cập nhật |
+| 07 | Hoàn thành vé khi chưa xác nhận lên xe | Từ chối cập nhật |
+| 08 | Hoàn thành chuyến khi còn vé chưa xử lý | Từ chối hoàn thành |
+| 09 | Hủy vé hợp lệ | Hoàn trả số ghế đã đặt |
+| 10 | Nhiều hành khách đặt vé đồng thời | Không vượt sức chứa |
 
-### Điều kiện kiểm thử
+### Mục đích kiểm thử
 
-- Tài khoản có vai trò driver.
-- JWT Token còn hiệu lực.
-- Tài xế được phân công đúng chuyến xe.
-- Vé và chuyến xe có trạng thái phù hợp.
-- Không được truy cập trái phép chuyến xe của tài xế khác.
+- Đảm bảo tính chính xác của dữ liệu.
+- Ngăn chặn xung đột lịch trình vận tải.
+- Kiểm soát sức chứa phương tiện.
+- Đảm bảo quy trình chuyển trạng thái vé và chuyến xe.
+- Đảm bảo tính nhất quán giữa Website, Mobile và MongoDB Atlas.
+
+### Tiêu chí nghiệm thu
+
+- Backend trả về HTTP Status Code phù hợp.
+- Hiển thị thông báo lỗi rõ ràng.
+- Không phát sinh dữ liệu không hợp lệ.
+- Dữ liệu được cập nhật đúng theo quy trình nghiệp vụ.
+
+Kết quả kiểm thử PASS hoặc FAIL được xác nhận dựa trên quá trình chạy thực tế.
+
+---
 
 ## 16.11. Tổng hợp RESTful API
 
