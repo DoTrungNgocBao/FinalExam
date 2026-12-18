@@ -985,7 +985,101 @@ Chi tiết Request Body, Authorization và Scripts kiểm thử được cung c�
 
 Collection gồm 21 Request phục vụ kiểm thử nghiệp vụ, xác thực, phân quyền và xử lý lỗi.
 
----
+## 25.7. Wireframe Website quản trị
+
+| Khu vực | Nội dung |
+|---|---|
+| Header | Logo Ocean Express, tài khoản quản trị |
+| Sidebar | Dashboard, tuyến xe, điểm đón, phương tiện, tài xế, chuyến xe, vé |
+| Dashboard | Thống kê hoạt động vận tải |
+| Nội dung | Danh sách dữ liệu và biểu mẫu quản lý |
+| Thao tác | Thêm, sửa, xóa, tìm kiếm, lọc |
+| Footer | Đỗ Trung Ngọc Bảo - FinalExam 2026 |
+
+## 25.8. Thiết kế điều hướng Mobile
+
+```mermaid
+flowchart TD
+    A[Đăng nhập] --> B{Vai trò}
+    B -->|Passenger| C[Trang chủ hành khách]
+    B -->|Driver| D[Trang chủ tài xế]
+    C --> E[Danh sách chuyến xe]
+    E --> F[Chi tiết chuyến]
+    F --> G[Đặt vé]
+    C --> H[Vé cá nhân]
+    H --> I[Chi tiết vé]
+    C --> J[Hồ sơ cá nhân]
+    D --> K[Chuyến được phân công]
+    K --> L[Danh sách hành khách]
+    L --> M[Xác nhận lên xe]
+    K --> N[Cập nhật trạng thái chuyến]
+```
+
+## 25.9. Ràng buộc dữ liệu nghiệp vụ
+
+Các quy tắc cần được kiểm tra khi nghiệm thu:
+
+- Email tài khoản không được trùng.
+- Mật khẩu phải được băm trước khi lưu.
+- Mã tuyến xe và biển số xe không được trùng.
+- Sức chứa phương tiện phải là số nguyên dương.
+- Giá vé không được âm.
+- Số lượng ghế đặt phải lớn hơn 0.
+- Số ghế đã đặt không vượt quá sức chứa.
+- Điểm đón phải thuộc tuyến xe tương ứng.
+- Thời gian đến phải sau thời gian khởi hành.
+- Hành khách chỉ được quản lý vé của mình.
+- Tài xế chỉ được xử lý chuyến được phân công.
+- Tổng tiền phải được tính tại Backend.
+- Không xóa dữ liệu đang được tham chiếu nếu gây mất tính toàn vẹn.
+- Kiểm tra tình huống đặt vé đồng thời để tránh vượt sức chứa.
+
+## 25.10. Kế hoạch thực hiện dự án
+
+| Giai đoạn | Nội dung thực hiện |
+|---|---|
+| 1. Phân tích | Xác định bài toán, vai trò, nghiệp vụ, MongoDB, API Contract và giao diện |
+| 2. Xây dựng | Phát triển Backend MVC, Website, JWT, CRUD và Mobile |
+| 3. Tích hợp | Kết nối REST API, đồng bộ dữ liệu, kiểm thử phân quyền và nghiệp vụ |
+| 4. Nghiệm thu | Deploy Render, build APK, hoàn thiện Postman, README, DOC và video demo |
+
+## 25.11. Kịch bản nghiệm thu bổ sung
+
+| Mã | Nội dung | Kết quả mong đợi | Trạng thái |
+|---|---|---|---|
+| T01 | Đăng nhập theo vai trò | Hiển thị đúng chức năng | Cần xác nhận |
+| T02 | Web tạo chuyến xe | Mobile nhận dữ liệu mới | Cần xác nhận |
+| T03 | Mobile đặt vé | Web hiển thị vé mới | Cần xác nhận |
+| T04 | Mobile sửa vé | Dữ liệu được cập nhật | Cần kiểm thử |
+| T05 | Hủy vé | Hoàn lại số ghế tương ứng | Cần xác nhận |
+| T06 | Thiếu token | HTTP 401 | Cần xác nhận |
+| T07 | Sai quyền | HTTP 403 | Cần xác nhận |
+| T08 | Truy cập vé người khác | HTTP 403 | Cần xác nhận |
+| T09 | Dữ liệu không hợp lệ | HTTP 400 | Cần kiểm thử |
+| T10 | Đặt vượt số ghế | Từ chối đặt vé | Cần kiểm thử |
+| T11 | Mất kết nối mạng | Thông báo lỗi, không crash | Cần kiểm thử |
+| T12 | Quyền truy cập GPS | Xử lý đúng quyền thiết bị | Cần kiểm thử |
+| T13 | Tài xế xác nhận lên xe | Trạng thái vé được cập nhật | Cần kiểm thử |
+| T14 | Đặt vé đồng thời | Không vượt sức chứa | Cần kiểm thử |
+| T15 | Cài APK Android | Kết nối API HTTPS | Cần xác nhận |
+
+Kết quả PASS hoặc FAIL chỉ được cập nhật sau khi chạy kiểm thử thực tế và đối chiếu minh chứng.
+
+## 25.12. Bảng đối chiếu yêu cầu giảng viên
+
+| Nội dung | Minh chứng |
+|---|---|
+| Backend MVC | Thư mục backend |
+| MongoDB | 5 collection nghiệp vụ và users |
+| REST API | API Contract và Postman |
+| Website quản trị | Render |
+| React Native | Thư mục mobile |
+| Kiểm thử | Postman và screenshots |
+| APK Android | Liên kết EAS Build |
+| Tài liệu | README.md và DOC.md |
+| Quản lý mã nguồn | GitHub FinalExam |
+| Video demo | Bổ sung liên kết sau khi quay thực tế |
+
 
 ## 26. KẾT LUẬN
 
