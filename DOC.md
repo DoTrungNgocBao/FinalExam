@@ -666,7 +666,7 @@ Postman Collection gồm 21 Request, trong đó có 15 cặp HTTP Method và End
 | 17 | Unauthorized Access | 401 | PASS |
 | 18 | Forbidden Access | 403 | PASS |
 | 19 | Invalid ID | 400 | PASS |
-| 20 | Invalid Input | 400 dự kiến | Chờ đối chiếu |
+| 20 | Invalid Input | 400 | PASS |
 | 21 | Booking Ownership | 403 | PASS |
 
 ### 15.1. Kiểm thử quyền sở hữu vé
@@ -1043,27 +1043,44 @@ Các quy tắc cần được kiểm tra khi nghiệm thu:
 | 3. Tích hợp | Kết nối REST API, đồng bộ dữ liệu, kiểm thử phân quyền và nghiệp vụ |
 | 4. Nghiệm thu | Deploy Render, build APK, hoàn thiện Postman, README, DOC và video demo |
 
-## 25.11. Kịch bản nghiệm thu bổ sung
+ ## 25.11. Kịch bản nghiệm thu bổ sung
 
 | Mã | Nội dung | Kết quả mong đợi | Trạng thái |
 |---|---|---|---|
-| T01 | Đăng nhập theo vai trò | Hiển thị đúng chức năng | Cần xác nhận |
-| T02 | Web tạo chuyến xe | Mobile nhận dữ liệu mới | Cần xác nhận |
-| T03 | Mobile đặt vé | Web hiển thị vé mới | Cần xác nhận |
-| T04 | Mobile sửa vé | Dữ liệu được cập nhật | Cần kiểm thử |
-| T05 | Hủy vé | Hoàn lại số ghế tương ứng | Cần xác nhận |
-| T06 | Thiếu token | HTTP 401 | Cần xác nhận |
-| T07 | Sai quyền | HTTP 403 | Cần xác nhận |
-| T08 | Truy cập vé người khác | HTTP 403 | Cần xác nhận |
-| T09 | Dữ liệu không hợp lệ | HTTP 400 | Cần kiểm thử |
-| T10 | Đặt vượt số ghế | Từ chối đặt vé | Cần kiểm thử |
-| T11 | Mất kết nối mạng | Thông báo lỗi, không crash | Cần kiểm thử |
-| T12 | Quyền truy cập GPS | Xử lý đúng quyền thiết bị | Cần kiểm thử |
-| T13 | Tài xế xác nhận lên xe | Trạng thái vé được cập nhật | Cần kiểm thử |
-| T14 | Đặt vé đồng thời | Không vượt sức chứa | Cần kiểm thử |
-| T15 | Cài APK Android | Kết nối API HTTPS | Cần xác nhận |
+| T01 | Đăng nhập theo vai trò | Hiển thị đúng chức năng | Đối chiếu minh chứng |
+| T02 | Web tạo chuyến xe | Mobile nhận dữ liệu mới | Đối chiếu minh chứng |
+| T03 | Mobile đặt vé | Web hiển thị vé mới | PASS |
+| T04 | Mobile sửa vé | Dữ liệu được cập nhật | Đối chiếu minh chứng |
+| T05 | Hủy vé | Hoàn lại số ghế tương ứng | PASS |
+| T06 | Thiếu token | HTTP 401 | PASS |
+| T07 | Sai quyền | HTTP 403 | PASS |
+| T08 | Truy cập vé người khác | HTTP 403 | PASS |
+| T09 | Đặt vé với số lượng ghế âm | HTTP 400 | PASS |
+| T10 | Đặt vượt số ghế | Từ chối đặt vé | Cần xác nhận |
+| T11 | Mất kết nối mạng | Thông báo lỗi, không crash | Đối chiếu minh chứng |
+| T12 | Quyền truy cập GPS | Xử lý đúng quyền thiết bị | Đối chiếu minh chứng |
+| T13 | Tài xế xác nhận lên xe | Trạng thái vé được cập nhật | Đối chiếu minh chứng |
+| T14 | Đặt vé đồng thời | Không vượt sức chứa | Cần xác nhận |
+| T15 | Cài APK Android | Kết nối API HTTPS | Đã cài đặt, đối chiếu kết nối |
 
-Kết quả PASS hoặc FAIL chỉ được cập nhật sau khi chạy kiểm thử thực tế và đối chiếu minh chứng.
+### Kết luận nghiệm thu
+
+Hệ thống đã triển khai các chức năng quản lý vận tải,
+đặt vé, xác thực, phân quyền và đồng bộ dữ liệu giữa
+Website, Mobile và MongoDB Atlas.
+
+Backend từ chối dữ liệu đặt vé có số lượng ghế âm
+và trả về HTTP 400 Bad Request.
+
+Các kết quả kiểm thử được ghi nhận thông qua Postman
+và hình ảnh minh chứng trong thư mục screenshots.
+
+### Tài liệu minh chứng
+
+- [Postman Collection](./postman/OceanExpress.postman_collection.json)
+- [Postman Environment](./postman/OceanExpress.postman_environment.json)
+- [Hình ảnh kiểm thử](./screenshots)
+- [README.md](./README.md)
 
 ## 25.12. Bảng đối chiếu yêu cầu giảng viên
 
