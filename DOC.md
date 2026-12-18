@@ -904,7 +904,7 @@ Bao gồm các nhóm:
 | APK | https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9 |
 | README | [README.md](./README.md) |
 | Postman | [Collection JSON](./postman/OceanExpress.postman_collection.json) |
-
+| Video demo | [Xem video trình diễn dự án](https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing) |
 ---
 ---
 
@@ -1332,41 +1332,76 @@ Response mong đợi: HTTP 200.
 
 ### 12. Danh sách kiểm thử Postman
 
-| STT | Kịch bản | HTTP mong đợi |
-|---|---|---|
-| 01 | Đăng nhập Admin | 200 |
-| 02 | Danh sách tuyến xe | 200 |
-| 03 | Danh sách điểm đón | 200 |
-| 04 | Danh sách phương tiện | 200 |
-| 05 | Danh sách tài xế | 200 |
-| 06 | Danh sách chuyến xe | 200 |
-| 07 | Danh sách vé | 200 |
-| 08 | Thêm tuyến xe | 201 |
-| 09 | Sửa tuyến xe | 200 |
-| 10 | Xóa tuyến xe | 200 |
-| 11 | Đăng nhập Passenger | 200 |
-| 12 | Xem hồ sơ cá nhân | 200 |
-| 13 | Cập nhật hồ sơ | 200 |
-| 14 | Đặt vé xe | 201 |
-| 15 | Hủy vé | 200 |
-| 16 | Xem chi tiết vé đã hủy | 200 |
-| 17 | Truy cập không có token | 401 |
-| 18 | Passenger truy cập tài nguyên Admin | 403 |
-| 19 | ObjectId sai định dạng | 400 |
-| 20 | Đặt vé với số lượng âm | 400 |
-| 21 | Truy cập vé của người khác | 403 |
+| STT | Kịch bản | HTTP mong đợi | Kết quả |
+|---|---|---|---|
+| 01 | Đăng nhập Admin | 200 | PASS |
+| 02 | Danh sách tuyến xe | 200 | PASS |
+| 03 | Danh sách điểm đón | 200 | PASS |
+| 04 | Danh sách phương tiện | 200 | PASS |
+| 05 | Danh sách tài xế | 200 | PASS |
+| 06 | Danh sách chuyến xe | 200 | PASS |
+| 07 | Danh sách vé | 200 | PASS |
+| 08 | Thêm tuyến xe | 201 | PASS |
+| 09 | Sửa tuyến xe | 200 | PASS |
+| 10 | Xóa tuyến xe | 200 | PASS |
+| 11 | Đăng nhập Passenger | 200 | PASS |
+| 12 | Xem hồ sơ cá nhân | 200 | PASS |
+| 13 | Cập nhật hồ sơ | 200 | PASS |
+| 14 | Đặt vé xe | 201 | PASS |
+| 15 | Hủy vé | 200 | PASS |
+| 16 | Xem chi tiết vé đã hủy | 200 | PASS |
+| 17 | Truy cập không có token | 401 | PASS |
+| 18 | Passenger truy cập tài nguyên Admin | 403 | PASS |
+| 19 | ObjectId sai định dạng | 400 | PASS |
+| 20 | Đặt vé với số lượng âm | 400 | PASS |
+| 21 | Truy cập vé của người khác | 403 | PASS |
 
-Tổng số: 21 request kiểm thử, 15 REST API khác nhau.
+#### Tổng hợp kết quả
 
-Các mã HTTP và JSON trên là kết quả mong đợi được
-xây dựng từ Postman Collection, không thay thế kết
-quả kiểm thử thực tế.
+- Tổng số Request kiểm thử cơ bản: 21.
+- Số REST API khác nhau được kiểm thử: 15.
+- Số Request đạt: 21/21.
+- Số Request không đạt: 0.
+- Tỷ lệ đạt của nhóm kiểm thử cơ bản: 100%.
+- Tổng số REST API xác thực và nghiệp vụ: 38.
+- API kiểm tra trạng thái máy chủ: 1.
+
+#### Kết luận kiểm thử
+
+Các kịch bản kiểm thử cơ bản đã đạt kết quả mong đợi
+theo kết quả kiểm thử được ghi nhận.
+
+Hệ thống đáp ứng các yêu cầu về xác thực, phân quyền,
+quản lý dữ liệu, đặt vé, hủy vé và kiểm tra dữ liệu
+đầu vào.
+
+Backend từ chối số lượng ghế âm và trả về HTTP 400.
+
+Hành khách không được phép truy cập tài nguyên
+quản trị hoặc vé thuộc tài khoản khác.
+
+Kết quả kiểm thử được ghi nhận thông qua Postman
+và hình ảnh minh chứng của dự án.
+
+Tỷ lệ đạt 100% chỉ áp dụng cho 21 Request kiểm thử
+cơ bản, không đại diện cho toàn bộ 38 REST API.
 
 ### 13. Tài liệu Postman
 
-- [Postman Collection](postman/OceanExpress.postman_collection.json)
-- [Postman Environment](postman/OceanExpress.postman_environment.json)
+- [Postman Collection](./postman/OceanExpress.postman_collection.json)
+- [Postman Environment](./postman/OceanExpress.postman_environment.json)
+- [Hình ảnh minh chứng](./screenshots)
+- [README.md và tài khoản kiểm thử](./README.md)
+- [Website quản trị](https://ocean-express-nha-trang.onrender.com)
+- [API Health Check](https://ocean-express-nha-trang.onrender.com/api/health)
+- [Video demo dự án](https://drive.google.com/file/d/1FOFxUrY1Er2J28nPZ1giz-ZWszCfKUjG/view?usp=sharing)
 
+Giảng viên có thể tải Postman Collection và Environment,
+sử dụng tài khoản kiểm thử trong README.md để kiểm tra
+các chức năng của hệ thống.
+
+Không công khai JWT Token, JWT_SECRET hoặc thông tin
+kết nối MongoDB Atlas.
 ### 14. Hướng dẫn kiểm thử
 
 1. Import Collection và Environment vào Postman.
