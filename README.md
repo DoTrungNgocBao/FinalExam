@@ -240,7 +240,14 @@ kiểm tra dữ liệu, tìm kiếm và lọc.
 - Hoàn thành chuyến.
 - Đăng xuất.
 
-## 9.3. Kỹ thuật React Native
+## 9.3. Quản trị viên trên Android
+
+- Đăng nhập bằng cùng tài khoản Admin trên Website.
+- Xem tổng quan tuyến đường, điểm đón, phương tiện, tài xế, chuyến xe và vé từ REST API.
+- Làm mới thống kê, xem hồ sơ và đăng xuất.
+- Các thao tác quản trị chi tiết vẫn thực hiện trên Website.
+
+## 9.4. Kỹ thuật React Native
 
 - Component, Props và State.
 - useState, useEffect, useCallback.
@@ -525,6 +532,7 @@ theo Scripts của từng Request.
 | Backend kết nối MongoDB | Đã kết nối |
 | API Health Check | PASS |
 | Đăng nhập Website | PASS |
+| Cùng tài khoản Admin trên Website và Android | Đã chạy thử trên Expo; kiểm tra lại trên APK mới |
 | Dashboard | PASS |
 | Mobile đặt vé | Đã thực hiện |
 | Website nhận dữ liệu từ Mobile | Đối chiếu minh chứng |
@@ -661,6 +669,7 @@ Tài xế cần được phân công chuyến trước khi kiểm thử.
 7. Kiểm tra chuyến được phân công.
 8. Xác nhận hành khách lên xe.
 9. Kiểm tra đồng bộ với Website.
+10. Đăng nhập Admin bằng cùng tài khoản Website, xem Dashboard và hồ sơ trên Android.
 
 ## Postman
 
@@ -688,7 +697,8 @@ Tài xế cần được phân công chuyến trước khi kiểm thử.
 | Xác thực | JWT |
 | Phân quyền | 3 vai trò |
 | Tối thiểu 5 trang Web | 8 nhóm trang |
-| Tối thiểu 5 màn hình Mobile | Các màn hình Passenger và Driver |
+| Tối thiểu 5 màn hình Mobile | Các màn hình Passenger, Driver và Admin |
+| Đăng nhập cùng tài khoản trên hai nền tảng | Admin trên Website và Android |
 | Component, Props, State, Hooks | React Native |
 | Navigation | Stack và Tab |
 | API Service | mobile/services/api.js |
@@ -718,276 +728,491 @@ quản lý vận tải, đặt vé trực tuyến.
 
 # 20. HÌNH ẢNH MINH CHỨNG
 
+Các ảnh được hiển thị trực tiếp theo nhóm chức năng.
+
+
 ## 20.1. Postman
 
-<details>
-<summary>Xem hình ảnh kiểm thử API</summary>
 
 ### 01 – Đăng nhập Admin
 
 ![01](./screenshots/01_Postman_LoginAdmin.png)
 
+**Mô tả:** Đăng nhập quản trị viên qua API xác thực.
+
+---
+
 ### 02 – Đăng ký
 
 ![02](./screenshots/02_Postman_Register.png)
+
+**Mô tả:** Gửi dữ liệu đăng ký tài khoản hành khách.
+
+---
 
 ### 03 – Xem hồ sơ
 
 ![03](./screenshots/03_Postman_GetProfile.png)
 
-### 04 – Kiểm tra quyền Admin
+**Mô tả:** Truy xuất hồ sơ của tài khoản đã xác thực.
+
+---
+
+### 04 – Kiểm thử phân quyền Admin (403 Forbidden)
 
 ![04](./screenshots/04_Postman_AdminCheck.png)
+
+**Mô tả:** Kiểm tra từ chối truy cập chức năng Admin khi không đủ quyền (403 Forbidden).
+
+---
 
 ### Ảnh 05 – Đăng nhập tài khoản hành khách thành công (200 OK)
 
 ![05](./screenshots/05_Postman_Forbidden.png)
 
+**Mô tả:** Đăng nhập hành khách thành công (200 OK).
+
+---
+
 ### 06 – Tạo tuyến
 
 ![06](./screenshots/06_Postman_CreateRoute.png)
+
+**Mô tả:** Gửi dữ liệu tạo tuyến xe mới.
+
+---
 
 ### 07 – Danh sách tuyến
 
 ![07](./screenshots/07_Postman_GetRoutes.png)
 
+**Mô tả:** Truy xuất danh sách tuyến xe.
+
+---
+
 ### 08 – Tìm kiếm tuyến
 
 ![08](./screenshots/08_Postman_SearchRoutes.png)
+
+**Mô tả:** Tìm kiếm tuyến theo điều kiện truy vấn.
+
+---
 
 ### 09 – Tạo điểm đón
 
 ![09](./screenshots/09_Postman_CreateStop.png)
 
+**Mô tả:** Tạo điểm đón thuộc tuyến xe.
+
+---
+
 ### 10 – Danh sách điểm đón
 
 ![10](./screenshots/10_Postman_GetStops.png)
+
+**Mô tả:** Truy xuất danh sách điểm đón.
+
+---
 
 ### 11 – Tạo phương tiện
 
 ![11](./screenshots/11_Postman_CreateVehicle.png)
 
+**Mô tả:** Tạo phương tiện và thông tin sức chứa.
+
+---
+
 ### 12 – Danh sách phương tiện
 
 ![12](./screenshots/12_Postman_GetVehicles.png)
+
+**Mô tả:** Truy xuất danh sách phương tiện.
+
+---
 
 ### 13 – Lọc phương tiện
 
 ![13](./screenshots/13_Postman_FilterVehicles.png)
 
+**Mô tả:** Lọc phương tiện theo điều kiện.
+
+---
+
 ### 14 – Tạo tài xế
 
 ![14](./screenshots/14_Postman_CreateDriver.png)
+
+**Mô tả:** Tạo tài khoản tài xế.
+
+---
 
 ### 15 – Danh sách tài xế
 
 ![15](./screenshots/15_Postman_GetDrivers.png)
 
+**Mô tả:** Truy xuất danh sách tài xế.
+
+---
+
 ### 16 – Tìm kiếm tài xế
 
 ![16](./screenshots/16_Postman_SearchDrivers.png)
+
+**Mô tả:** Tìm kiếm tài xế.
+
+---
 
 ### 17 – Tạo chuyến
 
 ![17](./screenshots/17_Postman_CreateTrip.png)
 
+**Mô tả:** Tạo chuyến xe theo lịch trình.
+
+---
+
 ### 18 – Danh sách chuyến
 
 ![18](./screenshots/18_Postman_GetTrips.png)
+
+**Mô tả:** Truy xuất danh sách chuyến xe.
+
+---
 
 ### 19 – Xung đột chuyến
 
 ![19](./screenshots/19_Postman_TripConflict.png)
 
+**Mô tả:** Kiểm tra xử lý xung đột lịch chuyến.
+
+---
+
 ### 20 – Tạo vé
 
 ![20](./screenshots/20_Postman_CreateBooking.png)
+
+**Mô tả:** Gửi yêu cầu đặt vé cho chuyến xe.
+
+---
 
 ### 21 – Danh sách vé
 
 ![21](./screenshots/21_Postman_GetBookings.png)
 
+**Mô tả:** Truy xuất danh sách vé theo quyền truy cập.
+
+---
+
 ### 22 – Số ghế còn trống
 
 ![22](./screenshots/22_Postman_AvailableSeats.png)
+
+**Mô tả:** Kiểm tra thông tin số ghế còn trống.
+
+---
 
 ### 23 – Cập nhật vé
 
 ![23](./screenshots/23_Postman_UpdateBooking.png)
 
+**Mô tả:** Cập nhật thông tin vé.
+
+---
+
 ### 24 – Hủy vé
 
 ![24](./screenshots/24_Postman_CancelBooking.png)
+
+**Mô tả:** Gửi yêu cầu hủy vé.
+
+---
 
 ### 25 – Xác nhận lên xe
 
 ![25](./screenshots/25_Postman_BoardBooking.png)
 
-</details>
+**Mô tả:** Kiểm tra nghiệp vụ xác nhận hành khách lên xe.
+
+---
+
 
 ## 20.2. Website quản trị
 
-<details>
-<summary>Xem giao diện Website</summary>
 
 ### 26 – Đăng nhập
 
 ![26](./screenshots/26_Web_Login.png)
 
+**Mô tả:** Trang đăng nhập quản trị Website.
+
+---
+
 ### 27 – Dashboard
 
 ![27](./screenshots/27_Web_Dashboard.png)
+
+**Mô tả:** Trang tổng quan và thống kê hệ thống.
+
+---
 
 ### 28 – Quản lý tuyến
 
 ![28](./screenshots/28_Web_Routes.png)
 
+**Mô tả:** Giao diện quản lý, tìm kiếm và thao tác tuyến xe.
+
+---
+
 ### 29 – Quản lý phương tiện
 
 ![29](./screenshots/29_Web_Vehicles.png)
+
+**Mô tả:** Giao diện quản lý phương tiện và sức chứa.
+
+---
 
 ### 30 – Quản lý chuyến
 
 ![30](./screenshots/30_Web_Trips.png)
 
+**Mô tả:** Giao diện quản lý lịch trình chuyến xe.
+
+---
+
 ### Ảnh 31 – Giao diện quản lý tài xế
 
 ![31](./screenshots/31_Web_Bookings.png)
+
+**Mô tả:** Giao diện danh sách tài xế, tìm kiếm, lọc và thao tác quản lý.
+
+---
 
 ### 31A – Quản lý hành khách
 
 ![31A](./screenshots/%E1%BA%A2nh%2031A%20%E2%80%93%20Qu%E1%BA%A3n%20l%C3%BD%20h%C3%A0nh%20kh%C3%A1ch.png)
 
-</details>
+**Mô tả:** Giao diện quản lý tài khoản hành khách trên Website.
+
+---
+
 
 ## 20.3. MongoDB Atlas
 
-<details>
-<summary>Xem cơ sở dữ liệu</summary>
+
+### Minh chứng bổ sung – MongoDB Atlas
 
 ![MongoDB](./screenshots/32_MongoDB_Atlas.png)
 
-</details>
+**Mô tả:** Minh chứng cơ sở dữ liệu MongoDB Atlas.
+
+---
+
 
 ## 20.4. Mobile Passenger
 
-<details>
-<summary>Xem ứng dụng hành khách</summary>
 
 ### 32 – Đăng nhập
 
 ![32](./screenshots/32_Mobile_Login.png)
 
+**Mô tả:** Màn hình đăng nhập ứng dụng hành khách.
+
+---
+
 ### 33 – Trang chủ
 
 ![33](./screenshots/33_Mobile_Home.png)
 
-### Đăng nhập bổ sung
+**Mô tả:** Trang chủ ứng dụng hành khách.
+
+---
+
+### 33A – Đăng nhập bổ sung
 
 ![33 Login](./screenshots/33_Mobile_Login.png)
+
+**Mô tả:** Màn hình đăng nhập bổ sung của ứng dụng.
+
+---
 
 ### 34 – Trang chủ ứng dụng
 
 ![34](./screenshots/34_Mobile_Home.png)
 
+**Mô tả:** Giao diện trang chủ và các chức năng dành cho hành khách.
+
+---
+
 ### 35 – Danh sách chuyến
 
 ![35](./screenshots/35_Mobile_Trips.png)
+
+**Mô tả:** Danh sách chuyến xe để hành khách lựa chọn.
+
+---
 
 ### 36 – Chi tiết chuyến
 
 ![36](./screenshots/36_Mobile_TripDetail.png)
 
+**Mô tả:** Thông tin chi tiết chuyến xe và lịch trình.
+
+---
+
 ### 37 – Đặt vé
 
 ![37](./screenshots/37_Mobile_Booking.png)
+
+**Mô tả:** Biểu mẫu đặt vé, chọn điểm đón và số ghế.
+
+---
 
 ### 38 – Đặt vé thành công
 
 ![38](./screenshots/38_Mobile_BookingSuccess.png)
 
+**Mô tả:** Thông báo đặt vé thành công.
+
+---
+
 ### 39 – Vé cá nhân
 
 ![39](./screenshots/39_Mobile_MyTickets.png)
+
+**Mô tả:** Danh sách vé của tài khoản hành khách.
+
+---
 
 ### 40 – Hủy vé
 
 ![40](./screenshots/40_Mobile_CancelTicket.png)
 
+**Mô tả:** Minh chứng thao tác hủy vé cá nhân.
+
+---
+
 ### 40A – Cập nhật điểm đón
 
 ![40A](./screenshots/40A_Mobile_UpdatePickup.png)
+
+**Mô tả:** Giao diện cập nhật điểm đón của vé.
+
+---
 
 ### 41 – Hồ sơ
 
 ![41](./screenshots/41_Mobile_Profile.png)
 
-</details>
+**Mô tả:** Màn hình thông tin tài khoản hành khách.
+
+---
+
 
 ## 20.5. Mobile Driver
 
-<details>
-<summary>Xem ứng dụng tài xế</summary>
 
 ### 42 – Giao diện tài xế
 
 ![42](./screenshots/42_Mobile_Driver.png)
 
+**Mô tả:** Giao diện chức năng dành cho tài xế.
+
+---
+
 ### Ảnh 43 – Quản lý chuyến xe được phân công và xác nhận khởi hành
 
 ![43](./screenshots/43_Mobile_Boarding.png)
 
-</details>
+**Mô tả:** Danh sách chuyến được phân công và nút xác nhận khởi hành.
+
+---
+
 
 ## 20.6. Thiết bị và đồng bộ
 
-<details>
-<summary>Xem kiểm thử GPS, mạng và đồng bộ</summary>
 
 ### 44 – GPS
 
 ![44](./screenshots/44_Mobile_GPS.png)
 
+**Mô tả:** Minh chứng sử dụng chức năng GPS trên thiết bị.
+
+---
+
 ### Ảnh 45 – Kiểm thử xử lý mất kết nối mạng
 
-- Ứng dụng hiển thị thông báo không thể kết nối máy chủ.
-- Giao diện vẫn hoạt động, không bị thoát bất ngờ.
-- Kết quả kiểm thử: PASS.
-
 ![Kiểm thử lỗi mạng](./screenshots/45_Mobile_NetworkError.png)
+
+**Mô tả:** Ứng dụng hiển thị lỗi kết nối và giữ giao diện hoạt động; không thoát bất ngờ.
+
+---
 
 ### 46 – Đồng bộ Website và Mobile
 
 ![46](./screenshots/46_Web_Mobile_Sync.png)
 
-</details>
+**Mô tả:** Minh chứng đối chiếu dữ liệu giữa Website và Mobile.
+
+---
+
 
 ## 20.7. Đóng gói Android
 
-<details>
-<summary>Xem quá trình đóng gói và cài APK</summary>
 
 ### 47 – EAS Build
 
 ![47](./screenshots/47_EAS_BuildSuccess.png)
 
+**Mô tả:** Minh chứng quá trình đóng gói Android bằng EAS Build.
+
+---
+
 ### 48 – Tải APK
 
 ![48](./screenshots/48_APK_Download.png)
+
+**Mô tả:** Màn hình tải tệp APK.
+
+---
 
 ### 49 – Cài đặt APK
 
 ![49](./screenshots/49_APK_Installed.png)
 
+**Mô tả:** Minh chứng cài đặt ứng dụng Android.
+
+---
+
 ### 50 – Đăng nhập APK
 
 ![50](./screenshots/50_APK_Login.png)
+
+**Mô tả:** Màn hình đăng nhập trên ứng dụng APK.
+
+---
 
 ### 51 – Trang chủ APK
 
 ![51](./screenshots/51_APK_Home.png)
 
-</details>
+**Mô tả:** Trang chủ ứng dụng sau khi cài APK.
+
+---
+
+## 20.8. Quản trị viên trên Android
+
+### Ảnh 52 – Dashboard quản trị viên
+
+![Dashboard Admin](./screenshots/52_Mobile_Admin_Dashboard.png)
+
+**Mô tả:** Màn hình tổng quan dành cho Admin, sử dụng dữ liệu từ REST API chung với Website.
+
+---
+
+### Ảnh 53 – Hồ sơ quản trị viên
+
+![Hồ sơ Admin](./screenshots/53_Mobile_Admin_Profile.png)
+
+**Mô tả:** Màn hình tài khoản và vai trò quản trị viên trên Android.
 
 ---
 
