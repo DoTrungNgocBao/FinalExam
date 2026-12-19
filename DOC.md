@@ -967,7 +967,18 @@ Lệnh đóng gói:
 eas build --platform android --profile preview
 ```
 
-[Tải APK Android](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9)
+[Tải APK Android](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/3b8b7499-1cde-46dd-a8a6-fe09d94c5c7f)
+
+### Tích hợp đăng nhập Website và Android
+
+Hệ thống cho phép quản trị viên sử dụng cùng một tài khoản
+để đăng nhập trên Website và Android.
+
+- Website: Quản lý toàn bộ hệ thống vận tải.
+- Android: Xem Dashboard thống kê và quản lý hồ sơ cá nhân.
+- Hai nền tảng sử dụng chung REST API và MongoDB.
+- Phân quyền được kiểm tra tại Backend bằng JWT và Middleware.
+- Giữ nguyên các chức năng của hành khách và tài xế.
 
 ## 14.4. Quản lý mã nguồn
 
@@ -1063,7 +1074,7 @@ eas build --platform android --profile preview
 | GitHub | [FinalExam](https://github.com/DoTrungNgocBao/FinalExam) |
 | Website | [Ocean Express](https://ocean-express-nha-trang.onrender.com) |
 | Backend | [Health Check](https://ocean-express-nha-trang.onrender.com/api/health) |
-| Android | [Tải APK](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9) |
+| Android | [Tải APK](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/3b8b7499-1cde-46dd-a8a6-fe09d94c5c7f) |
 | README | [Hướng dẫn và tài khoản](./README.md) |
 | Postman Collection | [Collection JSON](./postman/OceanExpress.postman_collection.json) |
 | Postman Environment | [Environment JSON](./postman/OceanExpress.postman_environment.json) |
