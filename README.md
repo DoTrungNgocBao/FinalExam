@@ -60,7 +60,7 @@ lấy cảm hứng từ biển Nha Trang.
 | Website | [Truy cập Website](https://ocean-express-nha-trang.onrender.com) |
 | Backend | [API Health Check](https://ocean-express-nha-trang.onrender.com/api/health) |
 | GitHub | [FinalExam](https://github.com/DoTrungNgocBao/FinalExam) |
-| Android | [Tải APK Ocean Express](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9) |
+| Android | [Tải APK Ocean Express](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/3b8b7499-1cde-46dd-a8a6-fe09d94c5c7f) |
 | Postman Collection | [Tải Collection](./postman/OceanExpress.postman_collection.json) |
 | Postman Environment | [Tải Environment](./postman/OceanExpress.postman_environment.json) |
 | Tài liệu kỹ thuật | [DOC.md](./DOC.md) |
