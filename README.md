@@ -595,7 +595,7 @@ mobile/services/api.js
 
 ## 15.3. Android APK
 
-[Tải APK Ocean Express](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/5c1122e2-2c6b-4a10-a694-6fdec474f4b9)
+[Tải APK Ocean Express](https://expo.dev/accounts/dotrungngocbao/projects/mobile/builds/3b8b7499-1cde-46dd-a8a6-fe09d94c5c7f)
 
 Cài đặt APK trên thiết bị Android,
 kết nối Internet và đăng nhập tài khoản kiểm thử.
@@ -623,7 +623,7 @@ Hệ thống cung cấp 4 tài khoản thuộc 3 vai trò.
 
 | Tài khoản | Website | Mobile | Postman |
 |---|---|---|---|
-| Admin | Có | Không | Có |
+| Admin | Có | Có | Có |
 | Passenger | Không | Có | Có |
 | Driver | Không | Có | Có |
 | Passenger Test 02 | Không | Có | Có |
